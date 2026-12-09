@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="730" viewBox="0 0 1400 730">
+<title>Figure 2  |  ALU internal MIN extension</title>
+<desc>Continuous processor wiring. Filled dots indicate branches. Gapped crossings are unconnected.</desc>
+<rect width="1400" height="730" fill="white"/>
+<text x="32" y="42" font-family="Segoe UI" font-size="30" font-weight="700" fill="#14283e" text-anchor="start">Figure 2  |  ALU internal MIN extension</text>
+<text x="33" y="69" font-family="Segoe UI" font-size="17" font-weight="400" fill="#14283e" text-anchor="start">ALUSrc=0 selects the register operand ALUB. Other base operations are shown schematically.</text>
+<rect x="175" y="110" width="1100" height="540" rx="12" fill="white" stroke="#718399" stroke-width="2"/>
+<text x="191" y="137" font-family="Segoe UI" font-size="17" font-weight="700" fill="#14283e" text-anchor="start">ALU boundary</text>
+<path id="MIN_ALU_DETAIL-03" data-signal="A" d="M52 170 L295 170 L295 260 L340 260 L340 514 L490 514" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path id="MIN_ALU_DETAIL-06" data-signal="ALUB" d="M52 398 L320 398 L320 552 L490 552" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path id="MIN_ALU_DETAIL-09" data-signal="SLTValue" d="M918 224 L955 224 L955 392 L1041 392" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path id="MIN_ALU_DETAIL-11" data-signal="BaseValue" d="M730 534 L969 534 L969 430 L1041 430" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path id="MIN_ALU_DETAIL-01" data-signal="A" d="M52 170 L295 170 L295 260 L410 260" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_ALU_DETAIL-02" data-signal="A" d="M52 170 L295 170 L295 260 L340 260 L340 360 L730 360" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_ALU_DETAIL-04" data-signal="ALUB" d="M52 398 L320 398 L320 308 L410 308" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_ALU_DETAIL-05" data-signal="ALUB" d="M52 398 L730 398" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_ALU_DETAIL-07" data-signal="LT" d="M652 286 L820 286 L820 320" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path id="MIN_ALU_DETAIL-08" data-signal="LT" d="M652 286 L795 286 L795 260" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path id="MIN_ALU_DETAIL-10" data-signal="MinValue" d="M925 360 L1041 360" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_ALU_DETAIL-12" data-signal="ALUControl" d="M1085 80 L1085 310" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path id="MIN_ALU_DETAIL-13" data-signal="ALUResult" d="M1246 360 L1371 360" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path d="M340 303v10" stroke="white" stroke-width="8"/>
+<path d="M340 303v3 m0 3v4" stroke="#677785" stroke-width="2.5"/>
+<path d="M340 393v10" stroke="white" stroke-width="8"/>
+<path d="M340 393v3 m0 3v4" stroke="#677785" stroke-width="2.5"/>
+<path d="M955 355v10" stroke="white" stroke-width="8"/>
+<path d="M955 355v3 m0 3v4" stroke="#677785" stroke-width="2.5"/>
+<path d="M340 303v10" stroke="white" stroke-width="8"/>
+<path d="M340 302v12" stroke="#08746d" stroke-width="2.5"/>
+<circle data-junction="ALUB" cx="320" cy="398" r="4" fill="#08746d"/>
+<circle data-junction="A" cx="340" cy="260" r="4" fill="#08746d"/>
+<circle data-junction="A" cx="340" cy="360" r="4" fill="#08746d"/>
+<circle data-junction="LT" cx="795" cy="286" r="4" fill="#6b3a92"/>
+<rect x="410" y="233" width="242" height="110" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="531.0" y="263" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Signed SLT condition</text>
+<text x="531.0" y="285" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">Existing predicate</text>
+<text x="531.0" y="307" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">LT = signed(A) &lt; signed(ALUB)</text>
+<rect x="730" y="320" width="195" height="127" rx="7" fill="#fff6e4" stroke="#9b5b08" stroke-width="3"/>
+<text x="827.5" y="350" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">MIN operand MUX</text>
+<text x="827.5" y="372" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">1: A   0: ALUB</text>
+<text x="827.5" y="394" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">32-bit selection</text>
+<rect x="490" y="487" width="240" height="95" rx="7" fill="#f2f5f8" stroke="#718399" stroke-width="2"/>
+<text x="610.0" y="517" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Other ALU functions</text>
+<text x="610.0" y="539" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">ADD, AND, OR, …</text>
+<rect x="733" y="190" width="185" height="70" rx="7" fill="#f2f5f8" stroke="#718399" stroke-width="2"/>
+<text x="825.5" y="220" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">SLT result</text>
+<text x="825.5" y="242" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">zero_extend(LT)</text>
+<rect x="1041" y="310" width="205" height="160" rx="7" fill="#f8f3fd" stroke="#6b3a92" stroke-width="2" stroke-dasharray="10 4"/>
+<text x="1143.5" y="340" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">ALU result selector</text>
+<text x="1143.5" y="362" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">MIN: MinValue</text>
+<text x="1143.5" y="384" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">SLT: zero-extended LT</text>
+<text x="1143.5" y="406" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">other: base results</text>
+<polygon id="MIN_ALU_DETAIL-01-arrow" points="410,260 400,256 400,264" fill="#08746d"/>
+<polygon id="MIN_ALU_DETAIL-02-arrow" points="730,360 720,356 720,364" fill="#08746d"/>
+<polygon id="MIN_ALU_DETAIL-03-arrow" points="490,514 480,510 480,518" fill="#677785"/>
+<polygon id="MIN_ALU_DETAIL-04-arrow" points="410,308 400,304 400,312" fill="#08746d"/>
+<polygon id="MIN_ALU_DETAIL-05-arrow" points="730,398 720,394 720,402" fill="#08746d"/>
+<polygon id="MIN_ALU_DETAIL-06-arrow" points="490,552 480,548 480,556" fill="#677785"/>
+<polygon id="MIN_ALU_DETAIL-07-arrow" points="820,320 824,310 816,310" fill="#6b3a92"/>
+<polygon id="MIN_ALU_DETAIL-08-arrow" points="795,260 791,270 799,270" fill="#6b3a92"/>
+<polygon id="MIN_ALU_DETAIL-09-arrow" points="1041,392 1031,388 1031,396" fill="#677785"/>
+<polygon id="MIN_ALU_DETAIL-10-arrow" points="1041,360 1031,356 1031,364" fill="#08746d"/>
+<polygon id="MIN_ALU_DETAIL-11-arrow" points="1041,430 1031,426 1031,434" fill="#677785"/>
+<polygon id="MIN_ALU_DETAIL-12-arrow" points="1085,310 1089,300 1081,300" fill="#6b3a92"/>
+<polygon id="MIN_ALU_DETAIL-13-arrow" points="1371,360 1361,356 1361,364" fill="#08746d"/>
+<text x="54" y="159" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">A ·32</text>
+<text x="54" y="385" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUB ·32</text>
+<text x="837" y="310" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">LT ·1</text>
+<text x="930" y="349" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">MinValue ·32</text>
+<text x="1098" y="145" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUControl=MIN</text>
+<text x="1254" y="346" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUResult ·32</text>
+<text x="780" y="523" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Base result ·32</text>
+<path d="M35 696h32" stroke="#08746d" stroke-width="2.5"/>
+<text x="76" y="701" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Active MIN data</text>
+<path d="M245 696h32" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<text x="286" y="701" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Control</text>
+<path d="M405 696h32" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="446" y="701" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Inactive data</text>
+<text x="665" y="701" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Dashed box: extended  |  Gold box: added  |  Dot: junction  |  Gap: unconnected crossing</text>
+</svg>
