@@ -6,27 +6,28 @@
 <text x="33" y="69" font-family="Segoe UI" font-size="17" font-weight="400" fill="#14283e" text-anchor="start">ALUSrc=0 selects the register operand ALUB. Other base operations are shown schematically.</text>
 <rect x="175" y="110" width="1100" height="540" rx="12" fill="white" stroke="#718399" stroke-width="2"/>
 <text x="191" y="137" font-family="Segoe UI" font-size="17" font-weight="700" fill="#14283e" text-anchor="start">ALU boundary</text>
-<path id="MIN_ALU_DETAIL-03" data-signal="A" d="M52 170 L295 170 L295 260 L340 260 L340 514 L490 514" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<g id="MIN_ALU_DETAIL-03" data-signal="A" data-logical-d="M52 170 L295 170 L295 260 L340 260 L340 514 L490 514">
+<path d="M52 170 L295 170 L295 260 L340 260 L340 393.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M340 402.5 L340 514 L490 514" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="520.5"/>
+</g>
 <path id="MIN_ALU_DETAIL-06" data-signal="ALUB" d="M52 398 L320 398 L320 552 L490 552" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
-<path id="MIN_ALU_DETAIL-09" data-signal="SLTValue" d="M918 224 L955 224 L955 392 L1041 392" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<g id="MIN_ALU_DETAIL-09" data-signal="SLTValue" data-logical-d="M918 224 L955 224 L955 392 L1041 392">
+<path d="M918 224 L955 224 L955 355.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M955 364.5 L955 392 L1041 392" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="177.5"/>
+</g>
 <path id="MIN_ALU_DETAIL-11" data-signal="BaseValue" d="M730 534 L969 534 L969 430 L1041 430" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
 <path id="MIN_ALU_DETAIL-01" data-signal="A" d="M52 170 L295 170 L295 260 L410 260" fill="none" stroke="#08746d" stroke-width="2.5"/>
 <path id="MIN_ALU_DETAIL-02" data-signal="A" d="M52 170 L295 170 L295 260 L340 260 L340 360 L730 360" fill="none" stroke="#08746d" stroke-width="2.5"/>
-<path id="MIN_ALU_DETAIL-04" data-signal="ALUB" d="M52 398 L320 398 L320 308 L410 308" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<g id="MIN_ALU_DETAIL-04" data-signal="ALUB" data-logical-d="M52 398 L320 398 L320 308 L410 308">
+<path d="M52 398 L320 398 L320 308 L335.5 308" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path d="M344.5 308 L410 308" fill="none" stroke="#08746d" stroke-width="2.5"/>
+</g>
 <path id="MIN_ALU_DETAIL-05" data-signal="ALUB" d="M52 398 L730 398" fill="none" stroke="#08746d" stroke-width="2.5"/>
 <path id="MIN_ALU_DETAIL-07" data-signal="LT" d="M652 286 L820 286 L820 320" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
 <path id="MIN_ALU_DETAIL-08" data-signal="LT" d="M652 286 L795 286 L795 260" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
 <path id="MIN_ALU_DETAIL-10" data-signal="MinValue" d="M925 360 L1041 360" fill="none" stroke="#08746d" stroke-width="2.5"/>
 <path id="MIN_ALU_DETAIL-12" data-signal="ALUControl" d="M1085 80 L1085 310" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
 <path id="MIN_ALU_DETAIL-13" data-signal="ALUResult" d="M1246 360 L1371 360" fill="none" stroke="#08746d" stroke-width="2.5"/>
-<path d="M340 303v10" stroke="white" stroke-width="8"/>
-<path d="M340 303v3 m0 3v4" stroke="#677785" stroke-width="2.5"/>
-<path d="M340 393v10" stroke="white" stroke-width="8"/>
-<path d="M340 393v3 m0 3v4" stroke="#677785" stroke-width="2.5"/>
-<path d="M955 355v10" stroke="white" stroke-width="8"/>
-<path d="M955 355v3 m0 3v4" stroke="#677785" stroke-width="2.5"/>
-<path d="M340 303v10" stroke="white" stroke-width="8"/>
-<path d="M340 302v12" stroke="#08746d" stroke-width="2.5"/>
 <circle data-junction="ALUB" cx="320" cy="398" r="4" fill="#08746d"/>
 <circle data-junction="A" cx="340" cy="260" r="4" fill="#08746d"/>
 <circle data-junction="A" cx="340" cy="360" r="4" fill="#08746d"/>

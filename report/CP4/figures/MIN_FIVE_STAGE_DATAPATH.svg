@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="610" viewBox="0 0 1280 610" font-family="Arial, sans-serif">
+<defs><marker id="data-near" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#087875"/></marker><marker id="data" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#087875"/></marker><marker id="ctl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7949a4"/></marker><marker id="off" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#657386"/></marker><marker id="stall" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a05313"/></marker><mask id="gap-redirect-return" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="610"><rect width="100%" height="100%" fill="white"/><circle cx="189" cy="207" r="5" fill="black"/><circle cx="189" cy="259" r="5" fill="black"/><circle cx="189" cy="303" r="5" fill="black"/></mask><mask id="gap-wb-return" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="610"><rect width="100%" height="100%" fill="white"/><circle cx="433" cy="336" r="5" fill="black"/></mask></defs><rect width="100%" height="100%" fill="#f4f8fb"/>
+<text x="30" y="43" font-size="29" text-anchor="start" font-weight="700" fill="#162841">01   Five-stage MIN datapath</text>
+<text x="30" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#162841">Signal bundles cross named pipeline registers. Matching port tags identify remote endpoints.</text>
+<line x1="32" y1="585" x2="64" y2="585" stroke="#087875" stroke-width="2.3" fill="none"/>
+<text x="74" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Active data / stage</text>
+<line x1="277" y1="585" x2="309" y2="585" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4"/>
+<text x="319" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Control / forwarding</text>
+<line x1="522" y1="585" x2="554" y2="585" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5"/>
+<text x="564" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Inactive / invalid</text>
+<line x1="767" y1="585" x2="799" y2="585" stroke="#a05313" stroke-width="2.3" fill="none" stroke-dasharray="8 4"/>
+<text x="809" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Hold / squash</text>
+<text x="30" y="112" font-size="22" text-anchor="start" font-weight="700" fill="#162841">IF</text>
+<text x="255" y="112" font-size="22" text-anchor="start" font-weight="700" fill="#162841">ID</text>
+<text x="507" y="112" font-size="22" text-anchor="start" font-weight="700" fill="#162841">EX</text>
+<text x="825" y="112" font-size="22" text-anchor="start" font-weight="700" fill="#162841">MEM</text>
+<text x="1080" y="112" font-size="22" text-anchor="start" font-weight="700" fill="#162841">WB</text>
+<rect id="IF-ID" x="200" y="130" width="46" height="340" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="223.0" y="305.0" font-size="10" text-anchor="middle" font-weight="700" fill="#162841">IF/ID</text>
+<rect id="ID-EX" x="452" y="130" width="46" height="340" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="475.0" y="305.0" font-size="10" text-anchor="middle" font-weight="700" fill="#162841">ID/EX</text>
+<rect id="EX-MEM" x="758" y="130" width="46" height="340" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="781.0" y="305.0" font-size="10" text-anchor="middle" font-weight="700" fill="#162841">EX/MEM</text>
+<rect id="MEM-WB" x="1000" y="130" width="46" height="340" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="1023.0" y="305.0" font-size="10" text-anchor="middle" font-weight="700" fill="#162841">MEM/WB</text>
+<rect id="pc" x="30" y="183" width="48" height="48" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="54.0" y="212.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">PC</text>
+<rect id="im" x="101" y="183" width="79" height="48" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="140.5" y="203.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Instruction</text>
+<text x="140.5" y="221.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">Memory</text>
+<rect id="plus" x="30" y="280" width="58" height="47" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="59.0" y="308.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">PC+4</text>
+<rect id="npc" x="30" y="375" width="108" height="53" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="84.0" y="397.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Next-PC MUX</text>
+<text x="84.0" y="415.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">redirect [R]</text>
+<rect id="rf" x="270" y="177" width="146" height="66" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="343.0" y="197.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Register File</text>
+<text x="343.0" y="215.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">rs1 / rs2 [5]</text>
+<text x="343.0" y="233.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">WB input [W]</text>
+<rect id="decode" x="270" y="300" width="146" height="72" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="343.0" y="332.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Main Control Unit</text>
+<text x="343.0" y="350.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">decode MIN / rd [5]</text>
+<rect id="forward" x="520" y="176" width="92" height="61" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="566.0" y="202.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Forward</text>
+<text x="566.0" y="220.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">A, B [32]</text>
+<rect id="operand" x="522" y="268" width="90" height="55" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="567.0" y="282.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Operand</text>
+<text x="567.0" y="300.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">MUX</text>
+<text x="567.0" y="318.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALUSrc = 0</text>
+<rect id="alu" x="645" y="178" width="86" height="67" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="688.0" y="198.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MIN ALU</text>
+<text x="688.0" y="216.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">LT + MUX</text>
+<text x="688.0" y="234.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">result [32]</text>
+<rect id="redirect" x="622" y="126" width="109" height="40" rx="6" fill="#ffffff" stroke="#657386"/>
+<text x="676.5" y="151.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX redirect [R]</text>
+<rect id="aluctl" x="634" y="340" width="97" height="65" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="682.5" y="368.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ALU Control</text>
+<text x="682.5" y="386.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">MIN</text>
+<rect id="mem" x="839" y="280" width="130" height="60" rx="6" fill="#ffffff" stroke="#657386"/>
+<text x="904.0" y="306.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Data Memory</text>
+<text x="904.0" y="324.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">read/write = 0</text>
+<rect id="wb" x="1081" y="183" width="151" height="70" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="1156.5" y="205.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Write-back MUX</text>
+<text x="1156.5" y="223.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ResultSrc = 00</text>
+<text x="1156.5" y="241.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">WB value [32]</text>
+<rect id="commit" x="1081" y="300" width="151" height="75" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="1156.5" y="324.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">RF write port [W]</text>
+<text x="1156.5" y="342.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">rd [5], value [32]</text>
+<text x="1156.5" y="360.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">valid, RegWrite, rd!=0</text>
+<polyline id="fetch-pc" points="78,207 101,207" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="instruction" points="180,207 200,207" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data-near)"/>
+<polyline id="pc-increment-input" points="54,231 54,280" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="pc-payload" points="70,231 70,259 200,259" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data-near)"/>
+<polyline id="pc4-payload" points="88,303 200,303" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data-near)"/>
+<polyline id="redirect-return" mask="url(#gap-redirect-return)" points="676,126 676,121 189,121 189,402 138,402" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#off)"/>
+<polyline id="sequential" points="54,327 54,375" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="next" points="30,402 15,402 15,207 30,207" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="indices" points="246,200 270,200" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="fields" points="246,336 270,336" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="operands" points="416,206 452,206" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="id-payload" points="416,336 452,336" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="raw-operands" points="498,203 520,203" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="raw-a" points="612,203 645,203" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="operand-select" points="498,295 522,295" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="raw-b" points="568,237 568,268" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="alu-b" points="612,295 627,295 627,228 645,228" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="op-class" points="498,372 634,372" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="alu-select" points="703,340 703,245" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="result" points="731,210 758,210" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="ex-payload" points="498,451 758,451" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="alu-pass" points="804,210 1000,210" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="address" points="804,298 839,298" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#off)"/>
+<polyline id="mem-enables" points="804,323 839,323" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#off)"/>
+<polyline id="read-data" points="969,311 1000,311" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#off)"/>
+<polyline id="mem-payload" points="804,451 1000,451" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="wb-alu" points="1046,207 1081,207" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="wb-memory" points="1046,239 1081,239" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#off)"/>
+<polyline id="wb-select" points="1046,160 1155,160 1155,183" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="wb-value" points="1155,253 1155,300" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="wb-destination" points="1046,344 1081,344" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="wb-return" mask="url(#gap-wb-return)" points="1232,344 1256,344 1256,485 433,485 433,253 394,253 394,243" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<text x="102" y="253" font-size="13" text-anchor="start" font-weight="400" fill="#162841">PC [32]</text>
+<text x="102" y="296" font-size="13" text-anchor="start" font-weight="400" fill="#162841">PC+4 [32]</text>
+<text x="819" y="198" font-size="15" text-anchor="start" font-weight="400" fill="#162841">ALUResult [32]</text>
+<text x="608" y="443" font-size="13" text-anchor="start" font-weight="400" fill="#162841">rd + MEM/WB control</text>
+<text x="818" y="443" font-size="15" text-anchor="start" font-weight="400" fill="#162841">rd + WB control</text>
+<text x="30" y="506" font-size="15" text-anchor="start" font-weight="400" fill="#162841">[R] Branch/Jump resolve in EX; MIN generates no redirect. Target generation from PC and immediate is abstracted.</text>
+<text x="30" y="533" font-size="15" text-anchor="start" font-weight="400" fill="#162841">[W] WB feeds the ID register file. EX forwarding uses EX/MEM and MEM/WB (Fig. 3).</text>
+<text x="30" y="558" font-size="15" text-anchor="start" font-weight="400" fill="#162841">Store data and link value are inactive for MIN; control fields are expanded in Fig. 2.</text>
+</svg>

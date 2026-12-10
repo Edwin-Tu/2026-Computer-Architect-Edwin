@@ -1,0 +1,735 @@
+{
+  "configuration": "Project historical MIN in proposed RV32I single-cycle datapath",
+  "encoding": {
+    "opcode": 11,
+    "funct3": 0,
+    "funct7": 0
+  },
+  "selectors": {
+    "NEXT": {
+      "PCSrc": {
+        "0": "PC4",
+        "1": "Target"
+      }
+    },
+    "SRC": {
+      "ALUSrc": {
+        "0": "B",
+        "1": "Imm"
+      }
+    },
+    "MINSEL": {
+      "LT": {
+        "0": "ALUB",
+        "1": "A"
+      }
+    },
+    "ALUOUT": {
+      "ALUControl": {
+        "MIN": "MinValue",
+        "SLT": "zero_extend(LT)"
+      }
+    },
+    "WB": {
+      "ResultSrc": {
+        "00": "ALUResult",
+        "01": "MemData",
+        "10": "PC4",
+        "11": "reserved"
+      }
+    }
+  },
+  "state_updates": {
+    "PC": "NextPC",
+    "RF": "if RegWrite and rd != 0: R[rd] = WBData"
+  },
+  "components": [
+    {
+      "id": "PC",
+      "label": "PC register",
+      "status": "base",
+      "inputs": [
+        "NextPC"
+      ],
+      "outputs": [
+        "PC"
+      ]
+    },
+    {
+      "id": "ADD4",
+      "label": "PC+4 adder",
+      "status": "base",
+      "inputs": [
+        "PC"
+      ],
+      "outputs": [
+        "PC4"
+      ]
+    },
+    {
+      "id": "NEXT",
+      "label": "Next-PC MUX",
+      "status": "base",
+      "inputs": [
+        "PC4",
+        "Target",
+        "PCSrc"
+      ],
+      "outputs": [
+        "NextPC"
+      ]
+    },
+    {
+      "id": "PCCTRL",
+      "label": "PC control",
+      "status": "base",
+      "inputs": [
+        "Jump",
+        "Branch",
+        "Taken"
+      ],
+      "outputs": [
+        "PCSrc"
+      ]
+    },
+    {
+      "id": "IMEM",
+      "label": "Instruction Memory",
+      "status": "base",
+      "inputs": [
+        "PC"
+      ],
+      "outputs": [
+        "Instr"
+      ]
+    },
+    {
+      "id": "FIELDS",
+      "label": "Instruction fields",
+      "status": "base",
+      "inputs": [
+        "Instr"
+      ],
+      "outputs": [
+        "rs1 [19:15]",
+        "rs2 [24:20]",
+        "rd [11:7]",
+        "opcode [6:0]",
+        "funct3 [14:12]",
+        "funct7 [31:25]"
+      ]
+    },
+    {
+      "id": "MAIN",
+      "label": "Main Control",
+      "status": "extended",
+      "inputs": [
+        "opcode [6:0]",
+        "funct3 [14:12]",
+        "funct7 [31:25]"
+      ],
+      "outputs": [
+        "RegWrite",
+        "ALUSrc",
+        "MemRead",
+        "MemWrite",
+        "ResultSrc",
+        "Branch",
+        "Jump",
+        "ALUOp",
+        "ImmSrc",
+        "TargetBase"
+      ]
+    },
+    {
+      "id": "ALUCTL",
+      "label": "ALU Control",
+      "status": "extended",
+      "inputs": [
+        "ALUOp"
+      ],
+      "outputs": [
+        "ALUControl"
+      ]
+    },
+    {
+      "id": "RF",
+      "label": "Register File",
+      "status": "base",
+      "inputs": [
+        "rs1 [19:15]",
+        "rs2 [24:20]",
+        "rd [11:7]",
+        "WBData",
+        "RegWrite"
+      ],
+      "outputs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "SRC",
+      "label": "ALUSrc MUX",
+      "status": "base",
+      "inputs": [
+        "B",
+        "Imm",
+        "ALUSrc"
+      ],
+      "outputs": [
+        "ALUB"
+      ]
+    },
+    {
+      "id": "LT",
+      "label": "Signed SLT condition",
+      "status": "base",
+      "inputs": [
+        "A",
+        "ALUB"
+      ],
+      "outputs": [
+        "LT"
+      ]
+    },
+    {
+      "id": "MINSEL",
+      "label": "MIN operand MUX",
+      "status": "added",
+      "inputs": [
+        "A",
+        "ALUB",
+        "LT"
+      ],
+      "outputs": [
+        "MinValue"
+      ]
+    },
+    {
+      "id": "IMM",
+      "label": "Immediate Generator",
+      "status": "inactive",
+      "inputs": [
+        "Instr",
+        "ImmSrc"
+      ],
+      "outputs": [
+        "Imm"
+      ]
+    },
+    {
+      "id": "BR",
+      "label": "Branch condition",
+      "status": "inactive",
+      "inputs": [
+        "A",
+        "B",
+        "funct3 [14:12]"
+      ],
+      "outputs": [
+        "Taken"
+      ]
+    },
+    {
+      "id": "TARGET",
+      "label": "PC / JALR target",
+      "status": "inactive",
+      "inputs": [
+        "PC",
+        "A",
+        "Imm",
+        "TargetBase"
+      ],
+      "outputs": [
+        "Target"
+      ]
+    },
+    {
+      "id": "ALUOUT",
+      "label": "ALU result selector",
+      "status": "extended",
+      "inputs": [
+        "A",
+        "ALUB",
+        "LT",
+        "MinValue",
+        "ALUControl"
+      ],
+      "outputs": [
+        "ALUResult"
+      ]
+    },
+    {
+      "id": "DMEM",
+      "label": "Data Memory",
+      "status": "inactive",
+      "inputs": [
+        "ALUResult",
+        "B",
+        "MemRead",
+        "MemWrite"
+      ],
+      "outputs": [
+        "MemData"
+      ]
+    },
+    {
+      "id": "WB",
+      "label": "Writeback MUX",
+      "status": "base",
+      "inputs": [
+        "ALUResult",
+        "MemData",
+        "PC4",
+        "ResultSrc"
+      ],
+      "outputs": [
+        "WBData"
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "signal": "PC",
+      "width": 32,
+      "source": "PC.PC",
+      "destinations": [
+        {
+          "port": "ADD4.PC",
+          "path": "data"
+        },
+        {
+          "port": "IMEM.PC",
+          "path": "data"
+        },
+        {
+          "port": "TARGET.PC",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "PC4",
+      "width": 32,
+      "source": "ADD4.PC4",
+      "destinations": [
+        {
+          "port": "NEXT.PC4",
+          "path": "data"
+        },
+        {
+          "port": "WB.PC4",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "NextPC",
+      "width": 32,
+      "source": "NEXT.NextPC",
+      "destinations": [
+        {
+          "port": "PC.NextPC",
+          "path": "data"
+        }
+      ]
+    },
+    {
+      "signal": "PCSrc",
+      "width": 1,
+      "source": "PCCTRL.PCSrc",
+      "destinations": [
+        {
+          "port": "NEXT.PCSrc",
+          "path": "control"
+        }
+      ],
+      "min_value": 0
+    },
+    {
+      "signal": "Instr",
+      "width": 32,
+      "source": "IMEM.Instr",
+      "destinations": [
+        {
+          "port": "FIELDS.Instr",
+          "path": "data"
+        },
+        {
+          "port": "IMM.Instr",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "rs1 [19:15]",
+      "width": 5,
+      "source": "FIELDS.rs1 [19:15]",
+      "destinations": [
+        {
+          "port": "RF.rs1 [19:15]",
+          "path": "data"
+        }
+      ]
+    },
+    {
+      "signal": "rs2 [24:20]",
+      "width": 5,
+      "source": "FIELDS.rs2 [24:20]",
+      "destinations": [
+        {
+          "port": "RF.rs2 [24:20]",
+          "path": "data"
+        }
+      ]
+    },
+    {
+      "signal": "rd [11:7]",
+      "width": 5,
+      "source": "FIELDS.rd [11:7]",
+      "destinations": [
+        {
+          "port": "RF.rd [11:7]",
+          "path": "data"
+        }
+      ]
+    },
+    {
+      "signal": "opcode [6:0]",
+      "width": 7,
+      "source": "FIELDS.opcode [6:0]",
+      "destinations": [
+        {
+          "port": "MAIN.opcode [6:0]",
+          "path": "data"
+        }
+      ]
+    },
+    {
+      "signal": "funct3 [14:12]",
+      "width": 3,
+      "source": "FIELDS.funct3 [14:12]",
+      "destinations": [
+        {
+          "port": "MAIN.funct3 [14:12]",
+          "path": "data"
+        },
+        {
+          "port": "BR.funct3 [14:12]",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "funct7 [31:25]",
+      "width": 7,
+      "source": "FIELDS.funct7 [31:25]",
+      "destinations": [
+        {
+          "port": "MAIN.funct7 [31:25]",
+          "path": "data"
+        }
+      ]
+    },
+    {
+      "signal": "RegWrite",
+      "width": 1,
+      "source": "MAIN.RegWrite",
+      "destinations": [
+        {
+          "port": "RF.RegWrite",
+          "path": "control"
+        }
+      ],
+      "min_value": 1
+    },
+    {
+      "signal": "ALUSrc",
+      "width": 1,
+      "source": "MAIN.ALUSrc",
+      "destinations": [
+        {
+          "port": "SRC.ALUSrc",
+          "path": "control"
+        }
+      ],
+      "min_value": 0
+    },
+    {
+      "signal": "MemRead",
+      "width": 1,
+      "source": "MAIN.MemRead",
+      "destinations": [
+        {
+          "port": "DMEM.MemRead",
+          "path": "control"
+        }
+      ],
+      "min_value": 0
+    },
+    {
+      "signal": "MemWrite",
+      "width": 1,
+      "source": "MAIN.MemWrite",
+      "destinations": [
+        {
+          "port": "DMEM.MemWrite",
+          "path": "control"
+        }
+      ],
+      "min_value": 0
+    },
+    {
+      "signal": "ResultSrc",
+      "width": 2,
+      "source": "MAIN.ResultSrc",
+      "destinations": [
+        {
+          "port": "WB.ResultSrc",
+          "path": "control"
+        }
+      ],
+      "min_value": "00"
+    },
+    {
+      "signal": "Branch",
+      "width": 1,
+      "source": "MAIN.Branch",
+      "destinations": [
+        {
+          "port": "PCCTRL.Branch",
+          "path": "control"
+        }
+      ],
+      "min_value": 0
+    },
+    {
+      "signal": "Jump",
+      "width": 1,
+      "source": "MAIN.Jump",
+      "destinations": [
+        {
+          "port": "PCCTRL.Jump",
+          "path": "control"
+        }
+      ],
+      "min_value": 0
+    },
+    {
+      "signal": "ALUOp",
+      "width": "symbolic",
+      "source": "MAIN.ALUOp",
+      "destinations": [
+        {
+          "port": "ALUCTL.ALUOp",
+          "path": "control"
+        }
+      ],
+      "min_value": "CUSTOM_MIN"
+    },
+    {
+      "signal": "ImmSrc",
+      "width": "symbolic",
+      "source": "MAIN.ImmSrc",
+      "destinations": [
+        {
+          "port": "IMM.ImmSrc",
+          "path": "control"
+        }
+      ],
+      "min_value": "NONE"
+    },
+    {
+      "signal": "TargetBase",
+      "width": "symbolic",
+      "source": "MAIN.TargetBase",
+      "destinations": [
+        {
+          "port": "TARGET.TargetBase",
+          "path": "control"
+        }
+      ],
+      "min_value": "PC"
+    },
+    {
+      "signal": "ALUControl",
+      "width": "symbolic",
+      "source": "ALUCTL.ALUControl",
+      "destinations": [
+        {
+          "port": "ALUOUT.ALUControl",
+          "path": "control"
+        }
+      ],
+      "min_value": "MIN"
+    },
+    {
+      "signal": "A",
+      "width": 32,
+      "source": "RF.A",
+      "destinations": [
+        {
+          "port": "LT.A",
+          "path": "data"
+        },
+        {
+          "port": "MINSEL.A",
+          "path": "data"
+        },
+        {
+          "port": "BR.A",
+          "path": "inactive"
+        },
+        {
+          "port": "TARGET.A",
+          "path": "inactive"
+        },
+        {
+          "port": "ALUOUT.A",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "B",
+      "width": 32,
+      "source": "RF.B",
+      "destinations": [
+        {
+          "port": "SRC.B",
+          "path": "data"
+        },
+        {
+          "port": "BR.B",
+          "path": "inactive"
+        },
+        {
+          "port": "DMEM.B",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "ALUB",
+      "width": 32,
+      "source": "SRC.ALUB",
+      "destinations": [
+        {
+          "port": "LT.ALUB",
+          "path": "data"
+        },
+        {
+          "port": "MINSEL.ALUB",
+          "path": "data"
+        },
+        {
+          "port": "ALUOUT.ALUB",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "LT",
+      "width": 1,
+      "source": "LT.LT",
+      "destinations": [
+        {
+          "port": "MINSEL.LT",
+          "path": "control"
+        },
+        {
+          "port": "ALUOUT.LT",
+          "path": "inactive"
+        }
+      ],
+      "min_value": null
+    },
+    {
+      "signal": "MinValue",
+      "width": 32,
+      "source": "MINSEL.MinValue",
+      "destinations": [
+        {
+          "port": "ALUOUT.MinValue",
+          "path": "data"
+        }
+      ]
+    },
+    {
+      "signal": "Imm",
+      "width": 32,
+      "source": "IMM.Imm",
+      "destinations": [
+        {
+          "port": "SRC.Imm",
+          "path": "inactive"
+        },
+        {
+          "port": "TARGET.Imm",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "Taken",
+      "width": 1,
+      "source": "BR.Taken",
+      "destinations": [
+        {
+          "port": "PCCTRL.Taken",
+          "path": "inactive"
+        }
+      ],
+      "min_value": null
+    },
+    {
+      "signal": "Target",
+      "width": 32,
+      "source": "TARGET.Target",
+      "destinations": [
+        {
+          "port": "NEXT.Target",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "ALUResult",
+      "width": 32,
+      "source": "ALUOUT.ALUResult",
+      "destinations": [
+        {
+          "port": "DMEM.ALUResult",
+          "path": "inactive"
+        },
+        {
+          "port": "WB.ALUResult",
+          "path": "data"
+        }
+      ]
+    },
+    {
+      "signal": "MemData",
+      "width": 32,
+      "source": "DMEM.MemData",
+      "destinations": [
+        {
+          "port": "WB.MemData",
+          "path": "inactive"
+        }
+      ]
+    },
+    {
+      "signal": "WBData",
+      "width": 32,
+      "source": "WB.WBData",
+      "destinations": [
+        {
+          "port": "RF.WBData",
+          "path": "data"
+        }
+      ]
+    }
+  ]
+}

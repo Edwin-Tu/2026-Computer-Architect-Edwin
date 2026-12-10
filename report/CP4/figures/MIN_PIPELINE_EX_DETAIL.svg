@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="610" viewBox="0 0 1280 610" font-family="Arial, sans-serif">
+<defs><marker id="data" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#087875"/></marker><marker id="ctl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7949a4"/></marker><marker id="off" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#657386"/></marker><marker id="stall" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a05313"/></marker><mask id="gap-a-select" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="610"><rect width="100%" height="100%" fill="white"/><circle cx="470" cy="278" r="5" fill="black"/></mask></defs><rect width="100%" height="100%" fill="#f4f8fb"/>
+<text x="30" y="43" font-size="29" text-anchor="start" font-weight="700" fill="#162841">03   EX comparison and original-operand selection</text>
+<text x="30" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#162841">Apply forwarding before ALUSrc. Use the newest matching producer when its architectural value is ready.</text>
+<line x1="32" y1="585" x2="64" y2="585" stroke="#087875" stroke-width="2.3" fill="none"/>
+<text x="74" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Active data / stage</text>
+<line x1="277" y1="585" x2="309" y2="585" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4"/>
+<text x="319" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Control / forwarding</text>
+<line x1="522" y1="585" x2="554" y2="585" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5"/>
+<text x="564" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Inactive / invalid</text>
+<line x1="767" y1="585" x2="799" y2="585" stroke="#a05313" stroke-width="2.3" fill="none" stroke-dasharray="8 4"/>
+<text x="809" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Hold / squash</text>
+<rect id="idex" x="30" y="172" width="115" height="216" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="87.5" y="249.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID/EX</text>
+<text x="87.5" y="267.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">A / B [32]</text>
+<text x="87.5" y="285.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">imm [32]</text>
+<text x="87.5" y="303.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALUSrc [1]</text>
+<text x="87.5" y="321.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALUOp</text>
+<rect id="fwd" x="205" y="157" width="153" height="102" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="281.5" y="195.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Forward MUX A / B</text>
+<text x="281.5" y="213.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">rd != 0, valid,</text>
+<text x="281.5" y="231.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">RegWrite and match</text>
+<rect id="asrc" x="205" y="318" width="153" height="55" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="281.5" y="341.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ALUSrc MUX</text>
+<text x="281.5" y="359.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">0 selects B [32]</text>
+<rect id="slt" x="495" y="157" width="164" height="86" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="577.0" y="187.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Signed SLT predicate</text>
+<text x="577.0" y="205.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">A &lt; ALUB</text>
+<text x="577.0" y="223.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">LT [1]</text>
+<rect id="minmux" x="703" y="281" width="163" height="89" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="784.5" y="312.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MIN MUX [32]</text>
+<text x="784.5" y="330.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">LT=1: A</text>
+<text x="784.5" y="348.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">LT=0: ALUB</text>
+<rect id="decoder" x="215" y="449" width="140" height="65" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="285.0" y="468.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ALU decoder</text>
+<text x="285.0" y="486.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">CUSTOM_MIN</text>
+<text x="285.0" y="504.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">select MIN</text>
+<rect id="other" x="699" y="442" width="160" height="60" rx="6" fill="#ffffff" stroke="#657386"/>
+<text x="779.0" y="477.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">Other ALU result [32]</text>
+<rect id="sel" x="912" y="282" width="145" height="85" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="984.5" y="320.5" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ALU result selector</text>
+<text x="984.5" y="338.5" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALUControl=MIN</text>
+<rect id="exmem" x="1115" y="264" width="135" height="120" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="1182.5" y="311.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX/MEM</text>
+<text x="1182.5" y="329.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALUResult [32]</text>
+<text x="1182.5" y="347.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">rd + controls (Fig. 2)</text>
+<rect id="exf" x="185" y="93" width="185" height="38" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="277.5" y="117.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX/MEM ready ALU [32]</text>
+<rect id="wbf" x="415" y="93" width="185" height="38" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="507.5" y="117.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM/WB WB value [32]</text>
+<polyline id="input-ab" points="145,197 205,197" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="input-imm" points="145,331 205,331" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#off)"/>
+<polyline id="input-alusrc" points="145,356 205,356" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="op" points="85,388 85,479 215,479" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="ex-from" points="246,131 246,157" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="wb-from" points="447,131 447,142 322,142 322,157" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="a-compare" points="358,184 495,184" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="b-forward" points="280,259 280,318" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="b-compare" points="358,344 470,344 470,219 495,219" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="a-select" mask="url(#gap-a-select)" points="358,244 422,244 422,278 744,278 744,281" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="b-select" points="358,366 680,366 680,352 703,352" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="lt-select" points="659,203 795,203 795,281" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="min-result" points="866,318 912,318" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<polyline id="other-result" points="859,471 1002,471 1002,367" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#off)"/>
+<polyline id="alu-control" points="355,490 609,490 609,414 948,414 948,367" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="latch-result" points="1057,318 1115,318" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<text x="379" y="177" font-size="15" text-anchor="start" font-weight="400" fill="#162841">A [32]</text>
+<text x="297" y="297" font-size="15" text-anchor="start" font-weight="400" fill="#162841">B [32]</text>
+<text x="505" y="273" font-size="15" text-anchor="start" font-weight="400" fill="#162841">A [32]</text>
+<text x="500" y="357" font-size="15" text-anchor="start" font-weight="400" fill="#162841">ALUB [32]</text>
+<text x="30" y="570" font-size="15" text-anchor="start" font-weight="400" fill="#162841">The two A traces and two ALUB traces originate at their named producer ports. Crossings do not connect.</text>
+<text x="30" y="532" font-size="16" fill="#162841">EX/MEM LW holds only the effective address. Load-use interlock waits one cycle for MEM/WB load data.</text>
+<text x="30" y="551" font-size="16" fill="#162841">A newer matching LW blocks an older match. MEM/WB forwards the architectural write-back value.</text>
+</svg>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="690" viewBox="0 0 1280 690" font-family="Arial, sans-serif">
+<defs><marker id="data" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#087875"/></marker><marker id="ctl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7949a4"/></marker><marker id="off" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#657386"/></marker><marker id="stall" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a05313"/></marker></defs><rect width="100%" height="100%" fill="#f4f8fb"/>
+<text x="30" y="43" font-size="29" text-anchor="start" font-weight="700" fill="#162841">04   Timing and hazard examples</text>
+<text x="30" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#162841">Cycle labels refer to stage occupancy. WB completes a valid instruction at the end of the cycle.</text>
+<line x1="32" y1="665" x2="64" y2="665" stroke="#087875" stroke-width="2.3" fill="none"/>
+<text x="74" y="670" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Active data / stage</text>
+<line x1="277" y1="665" x2="309" y2="665" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4"/>
+<text x="319" y="670" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Control / forwarding</text>
+<line x1="522" y1="665" x2="554" y2="665" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5"/>
+<text x="564" y="670" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Inactive / invalid</text>
+<line x1="767" y1="665" x2="799" y2="665" stroke="#a05313" stroke-width="2.3" fill="none" stroke-dasharray="8 4"/>
+<text x="809" y="670" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Hold / squash</text>
+<text x="40" y="115" font-size="15" text-anchor="start" font-weight="700" fill="#162841">Sequence</text>
+<text x="220" y="115" font-size="15" text-anchor="start" font-weight="700" fill="#162841">Instruction</text>
+<text x="416" y="115" font-size="16" text-anchor="middle" font-weight="700" fill="#162841">1</text>
+<text x="516" y="115" font-size="16" text-anchor="middle" font-weight="700" fill="#162841">2</text>
+<text x="616" y="115" font-size="16" text-anchor="middle" font-weight="700" fill="#162841">3</text>
+<text x="716" y="115" font-size="16" text-anchor="middle" font-weight="700" fill="#162841">4</text>
+<text x="816" y="115" font-size="16" text-anchor="middle" font-weight="700" fill="#162841">5</text>
+<text x="916" y="115" font-size="16" text-anchor="middle" font-weight="700" fill="#162841">6</text>
+<text x="1016" y="115" font-size="16" text-anchor="middle" font-weight="700" fill="#162841">7</text>
+<text x="1116" y="115" font-size="16" text-anchor="middle" font-weight="700" fill="#162841">8</text>
+<text x="40" y="154" font-size="15" text-anchor="start" font-weight="700" fill="#162841">Independent</text>
+<text x="220" y="154" font-size="15" text-anchor="start" font-weight="400" fill="#162841">MIN #1</text>
+<rect id="cell0-0" x="372" y="130" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="416.0" y="152.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell0-1" x="472" y="130" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="516.0" y="152.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID</text>
+<rect id="cell0-2" x="572" y="130" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="616.0" y="152.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX</text>
+<rect id="cell0-3" x="672" y="130" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="716.0" y="152.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM</text>
+<rect id="cell0-4" x="772" y="130" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="816.0" y="152.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB</text>
+<text x="40" y="196" font-size="15" text-anchor="start" font-weight="700" fill="#162841"></text>
+<text x="220" y="196" font-size="15" text-anchor="start" font-weight="400" fill="#162841">MIN #2</text>
+<rect id="cell1-1" x="472" y="172" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="516.0" y="194.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell1-2" x="572" y="172" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="616.0" y="194.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID</text>
+<rect id="cell1-3" x="672" y="172" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="716.0" y="194.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX</text>
+<rect id="cell1-4" x="772" y="172" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="816.0" y="194.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM</text>
+<rect id="cell1-5" x="872" y="172" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="916.0" y="194.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB</text>
+<text x="40" y="238" font-size="15" text-anchor="start" font-weight="700" fill="#162841">ALU dependency</text>
+<text x="220" y="238" font-size="15" text-anchor="start" font-weight="400" fill="#162841">MIN #1</text>
+<rect id="cell2-0" x="372" y="214" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="416.0" y="236.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell2-1" x="472" y="214" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="516.0" y="236.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID</text>
+<rect id="cell2-2" x="572" y="214" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="616.0" y="236.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX</text>
+<rect id="cell2-3" x="672" y="214" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="716.0" y="236.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM</text>
+<rect id="cell2-4" x="772" y="214" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="816.0" y="236.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB</text>
+<text x="40" y="280" font-size="15" text-anchor="start" font-weight="700" fill="#162841"></text>
+<text x="220" y="280" font-size="15" text-anchor="start" font-weight="400" fill="#162841">MIN #2</text>
+<rect id="cell3-1" x="472" y="256" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="516.0" y="278.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell3-2" x="572" y="256" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="616.0" y="278.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID</text>
+<rect id="cell3-3" x="672" y="256" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="716.0" y="278.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX</text>
+<rect id="cell3-4" x="772" y="256" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="816.0" y="278.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM</text>
+<rect id="cell3-5" x="872" y="256" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="916.0" y="278.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB</text>
+<text x="40" y="322" font-size="15" text-anchor="start" font-weight="700" fill="#162841">Load-use</text>
+<text x="220" y="322" font-size="15" text-anchor="start" font-weight="400" fill="#162841">LW</text>
+<rect id="cell4-0" x="372" y="298" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="416.0" y="320.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell4-1" x="472" y="298" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="516.0" y="320.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID</text>
+<rect id="cell4-2" x="572" y="298" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="616.0" y="320.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX</text>
+<rect id="cell4-3" x="672" y="298" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="716.0" y="320.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM</text>
+<rect id="cell4-4" x="772" y="298" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="816.0" y="320.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB</text>
+<text x="40" y="364" font-size="15" text-anchor="start" font-weight="700" fill="#162841"></text>
+<text x="220" y="364" font-size="15" text-anchor="start" font-weight="400" fill="#162841">MIN</text>
+<rect id="cell5-1" x="472" y="340" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="516.0" y="362.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell5-2" x="572" y="340" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="616.0" y="362.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID</text>
+<rect id="cell5-3" x="672" y="340" width="88" height="34" rx="6" fill="#ffffff" stroke="#a05313"/>
+<text x="716.0" y="362.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">HOLD</text>
+<rect id="cell5-4" x="772" y="340" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="816.0" y="362.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX</text>
+<rect id="cell5-5" x="872" y="340" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="916.0" y="362.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM</text>
+<rect id="cell5-6" x="972" y="340" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="1016.0" y="362.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB</text>
+<text x="40" y="406" font-size="15" text-anchor="start" font-weight="700" fill="#162841"></text>
+<text x="220" y="406" font-size="15" text-anchor="start" font-weight="400" fill="#162841">EX bubble</text>
+<rect id="cell6-3" x="672" y="382" width="88" height="34" rx="6" fill="#ffffff" stroke="#657386"/>
+<text x="716.0" y="404.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">BUB</text>
+<text x="40" y="448" font-size="15" text-anchor="start" font-weight="700" fill="#162841">Taken branch</text>
+<text x="220" y="448" font-size="15" text-anchor="start" font-weight="400" fill="#162841">BEQ</text>
+<rect id="cell7-0" x="372" y="424" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="416.0" y="446.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell7-1" x="472" y="424" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="516.0" y="446.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID</text>
+<rect id="cell7-2" x="572" y="424" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="616.0" y="446.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX</text>
+<rect id="cell7-3" x="672" y="424" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="716.0" y="446.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM</text>
+<rect id="cell7-4" x="772" y="424" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="816.0" y="446.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB</text>
+<text x="40" y="490" font-size="15" text-anchor="start" font-weight="700" fill="#162841"></text>
+<text x="220" y="490" font-size="15" text-anchor="start" font-weight="400" fill="#162841">Wrong-path MIN</text>
+<rect id="cell8-1" x="472" y="466" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="516.0" y="488.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell8-2" x="572" y="466" width="88" height="34" rx="6" fill="#ffffff" stroke="#a05313"/>
+<text x="616.0" y="488.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">KILL</text>
+<text x="40" y="532" font-size="15" text-anchor="start" font-weight="700" fill="#162841"></text>
+<text x="220" y="532" font-size="15" text-anchor="start" font-weight="400" fill="#162841">Wrong-path fetch</text>
+<rect id="cell9-2" x="572" y="508" width="88" height="34" rx="6" fill="#ffffff" stroke="#a05313"/>
+<text x="616.0" y="530.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">KILL</text>
+<text x="40" y="574" font-size="15" text-anchor="start" font-weight="700" fill="#162841"></text>
+<text x="220" y="574" font-size="15" text-anchor="start" font-weight="400" fill="#162841">Target MIN</text>
+<rect id="cell10-3" x="672" y="550" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="716.0" y="572.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF</text>
+<rect id="cell10-4" x="772" y="550" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="816.0" y="572.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID</text>
+<rect id="cell10-5" x="872" y="550" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="916.0" y="572.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX</text>
+<rect id="cell10-6" x="972" y="550" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="1016.0" y="572.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM</text>
+<rect id="cell10-7" x="1072" y="550" width="88" height="34" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="1116.0" y="572.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB</text>
+<polyline id="alu-forward" points="616,248 616,252 716,252 716,256" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="load-forward" points="816,332 816,340" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<text x="30" y="623" font-size="15" text-anchor="start" font-weight="400" fill="#162841">Purple arrows indicate EX/MEM -&gt; EX and MEM/WB -&gt; EX dependencies; HOLD inserts an EX bubble.</text>
+<text x="30" y="647" font-size="15" text-anchor="start" font-weight="400" fill="#162841">KILL marks younger work removed by the older EX redirect. The target begins IF in cycle 4.</text>
+</svg>
