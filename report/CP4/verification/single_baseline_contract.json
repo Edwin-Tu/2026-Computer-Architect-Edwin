@@ -1,0 +1,2778 @@
+{
+  "figures": [
+    {
+      "file": "figures/MIN_SINGLE_CYCLE_DATAPATH.svg",
+      "canvas": [
+        1800,
+        970
+      ],
+      "components": {
+        "PC": {
+          "rect": [
+            75,
+            440,
+            130,
+            105
+          ],
+          "heading": "PC register",
+          "lines": [
+            "\u2191 clock edge"
+          ],
+          "style": "base"
+        },
+        "IMEM": {
+          "rect": [
+            275,
+            425,
+            175,
+            130
+          ],
+          "heading": "Instruction Memory",
+          "lines": [
+            "PC \u2192 32-bit word"
+          ],
+          "style": "base"
+        },
+        "FIELDS": {
+          "rect": [
+            510,
+            395,
+            185,
+            230
+          ],
+          "heading": "Instruction fields",
+          "lines": [
+            "R-type",
+            "register indices: 5 bits"
+          ],
+          "style": "base"
+        },
+        "RF": {
+          "rect": [
+            820,
+            425,
+            220,
+            220
+          ],
+          "heading": "Register File",
+          "lines": [
+            "2 read ports",
+            "\u2191 clock edge: write rd",
+            "x0 reads 0; drops writes"
+          ],
+          "style": "base"
+        },
+        "SRC": {
+          "rect": [
+            1140,
+            520,
+            110,
+            110
+          ],
+          "heading": "ALUSrc",
+          "lines": [
+            "MUX 0: B",
+            "1: Imm"
+          ],
+          "style": "base"
+        },
+        "ALU": {
+          "rect": [
+            1350,
+            445,
+            170,
+            155
+          ],
+          "heading": "ALU",
+          "lines": [
+            "MIN extension",
+            "See Figure 2"
+          ],
+          "style": "extended"
+        },
+        "WB": {
+          "rect": [
+            1640,
+            440,
+            115,
+            180
+          ],
+          "heading": "WB MUX",
+          "lines": [
+            "00: ALU",
+            "01: Mem",
+            "10: PC+4"
+          ],
+          "style": "base"
+        },
+        "DMEM": {
+          "rect": [
+            1410,
+            730,
+            170,
+            110
+          ],
+          "heading": "Data Memory",
+          "lines": [
+            "R/W enables = 0"
+          ],
+          "style": "inactive"
+        },
+        "IMM": {
+          "rect": [
+            530,
+            690,
+            175,
+            105
+          ],
+          "heading": "Immediate Gen.",
+          "lines": [
+            "NONE \u2192 0"
+          ],
+          "style": "inactive"
+        },
+        "BR": {
+          "rect": [
+            1110,
+            735,
+            210,
+            100
+          ],
+          "heading": "Branch condition",
+          "lines": [
+            "A, B, funct3 \u2192 Taken"
+          ],
+          "style": "inactive"
+        },
+        "TARGET": {
+          "rect": [
+            1080,
+            135,
+            225,
+            110
+          ],
+          "heading": "Target generation",
+          "lines": [
+            "PC+Imm or",
+            "(A+Imm) & ~1 for JALR"
+          ],
+          "style": "inactive"
+        },
+        "PCCTRL": {
+          "rect": [
+            730,
+            140,
+            250,
+            105
+          ],
+          "heading": "PC control",
+          "lines": [
+            "Jump OR (Branch AND Taken)"
+          ],
+          "style": "base"
+        },
+        "NEXT": {
+          "rect": [
+            55,
+            140,
+            160,
+            120
+          ],
+          "heading": "Next-PC MUX",
+          "lines": [
+            "0: PC+4",
+            "1: Target"
+          ],
+          "style": "base"
+        },
+        "ADD4": {
+          "rect": [
+            280,
+            145,
+            140,
+            75
+          ],
+          "heading": "PC+4 adder",
+          "lines": [],
+          "style": "base"
+        },
+        "MAIN": {
+          "rect": [
+            490,
+            255,
+            475,
+            100
+          ],
+          "heading": "Main Control",
+          "lines": [
+            "opcode=0001011  \u00b7  funct3=000  \u00b7  funct7=0000000"
+          ],
+          "style": "extended"
+        },
+        "ALUCTL": {
+          "rect": [
+            1335,
+            285,
+            210,
+            95
+          ],
+          "heading": "ALU Control",
+          "lines": [
+            "CUSTOM_MIN \u2192 MIN"
+          ],
+          "style": "extended"
+        }
+      },
+      "ports": {
+        "PC.PC": {
+          "xy": [
+            205,
+            478
+          ],
+          "direction": "out",
+          "signal": "PC",
+          "width": 32
+        },
+        "IMEM.PC": {
+          "xy": [
+            275,
+            478
+          ],
+          "direction": "in",
+          "signal": "PC",
+          "width": 32
+        },
+        "ADD4.PC": {
+          "xy": [
+            280,
+            177
+          ],
+          "direction": "in",
+          "signal": "PC",
+          "width": 32
+        },
+        "TARGET.PC": {
+          "xy": [
+            1080,
+            157
+          ],
+          "direction": "in",
+          "signal": "PC",
+          "width": 32
+        },
+        "ADD4.PC4": {
+          "xy": [
+            420,
+            177
+          ],
+          "direction": "out",
+          "signal": "PC4",
+          "width": 32
+        },
+        "NEXT.PC4": {
+          "xy": [
+            215,
+            172
+          ],
+          "direction": "in",
+          "signal": "PC4",
+          "width": 32
+        },
+        "WB.PC4": {
+          "xy": [
+            1640,
+            580
+          ],
+          "direction": "in",
+          "signal": "PC4",
+          "width": 32
+        },
+        "NEXT.NextPC": {
+          "xy": [
+            55,
+            194
+          ],
+          "direction": "out",
+          "signal": "NextPC",
+          "width": 32
+        },
+        "PC.NextPC": {
+          "xy": [
+            75,
+            478
+          ],
+          "direction": "in",
+          "signal": "NextPC",
+          "width": 32
+        },
+        "PCCTRL.PCSrc": {
+          "xy": [
+            730,
+            177
+          ],
+          "direction": "out",
+          "signal": "PCSrc",
+          "width": 1
+        },
+        "NEXT.PCSrc": {
+          "xy": [
+            135,
+            260
+          ],
+          "direction": "in",
+          "signal": "PCSrc",
+          "width": 1
+        },
+        "IMEM.Instr": {
+          "xy": [
+            450,
+            478
+          ],
+          "direction": "out",
+          "signal": "Instr",
+          "width": 32
+        },
+        "FIELDS.Instr": {
+          "xy": [
+            510,
+            478
+          ],
+          "direction": "in",
+          "signal": "Instr",
+          "width": 32
+        },
+        "IMM.Instr": {
+          "xy": [
+            530,
+            723
+          ],
+          "direction": "in",
+          "signal": "Instr",
+          "width": 32
+        },
+        "FIELDS.rs1": {
+          "xy": [
+            695,
+            472
+          ],
+          "direction": "out",
+          "signal": "rs1 [19:15]",
+          "width": 5
+        },
+        "RF.rs1": {
+          "xy": [
+            820,
+            472
+          ],
+          "direction": "in",
+          "signal": "rs1 [19:15]",
+          "width": 5
+        },
+        "FIELDS.rs2": {
+          "xy": [
+            695,
+            515
+          ],
+          "direction": "out",
+          "signal": "rs2 [24:20]",
+          "width": 5
+        },
+        "RF.rs2": {
+          "xy": [
+            820,
+            515
+          ],
+          "direction": "in",
+          "signal": "rs2 [24:20]",
+          "width": 5
+        },
+        "FIELDS.rd": {
+          "xy": [
+            695,
+            558
+          ],
+          "direction": "out",
+          "signal": "rd [11:7]",
+          "width": 5
+        },
+        "RF.rd": {
+          "xy": [
+            820,
+            558
+          ],
+          "direction": "in",
+          "signal": "rd [11:7]",
+          "width": 5
+        },
+        "FIELDS.opcode": {
+          "xy": [
+            550,
+            395
+          ],
+          "direction": "out",
+          "signal": "opcode [6:0]",
+          "width": 7
+        },
+        "MAIN.opcode": {
+          "xy": [
+            550,
+            355
+          ],
+          "direction": "in",
+          "signal": "opcode [6:0]",
+          "width": 7
+        },
+        "FIELDS.funct3": {
+          "xy": [
+            595,
+            395
+          ],
+          "direction": "out",
+          "signal": "funct3 [14:12]",
+          "width": 3
+        },
+        "MAIN.funct3": {
+          "xy": [
+            595,
+            355
+          ],
+          "direction": "in",
+          "signal": "funct3 [14:12]",
+          "width": 3
+        },
+        "FIELDS.funct7": {
+          "xy": [
+            640,
+            395
+          ],
+          "direction": "out",
+          "signal": "funct7 [31:25]",
+          "width": 7
+        },
+        "MAIN.funct7": {
+          "xy": [
+            640,
+            355
+          ],
+          "direction": "in",
+          "signal": "funct7 [31:25]",
+          "width": 7
+        },
+        "BR.funct3": {
+          "xy": [
+            1110,
+            811
+          ],
+          "direction": "in",
+          "signal": "funct3 [14:12]",
+          "width": 3
+        },
+        "MAIN.RegWrite": {
+          "xy": [
+            910,
+            355
+          ],
+          "direction": "out",
+          "signal": "RegWrite",
+          "width": 1
+        },
+        "RF.RegWrite": {
+          "xy": [
+            910,
+            425
+          ],
+          "direction": "in",
+          "signal": "RegWrite",
+          "width": 1
+        },
+        "MAIN.ALUSrc": {
+          "xy": [
+            965,
+            312
+          ],
+          "direction": "out",
+          "signal": "ALUSrc",
+          "width": 1
+        },
+        "SRC.ALUSrc": {
+          "xy": [
+            1195,
+            630
+          ],
+          "direction": "in",
+          "signal": "ALUSrc",
+          "width": 1
+        },
+        "MAIN.MemRead": {
+          "xy": [
+            965,
+            323
+          ],
+          "direction": "out",
+          "signal": "MemRead",
+          "width": 1
+        },
+        "DMEM.MemRead": {
+          "xy": [
+            1460,
+            730
+          ],
+          "direction": "in",
+          "signal": "MemRead",
+          "width": 1
+        },
+        "MAIN.MemWrite": {
+          "xy": [
+            965,
+            334
+          ],
+          "direction": "out",
+          "signal": "MemWrite",
+          "width": 1
+        },
+        "DMEM.MemWrite": {
+          "xy": [
+            1515,
+            730
+          ],
+          "direction": "in",
+          "signal": "MemWrite",
+          "width": 1
+        },
+        "MAIN.ResultSrc": {
+          "xy": [
+            965,
+            301
+          ],
+          "direction": "out",
+          "signal": "ResultSrc",
+          "width": 2
+        },
+        "WB.ResultSrc": {
+          "xy": [
+            1670,
+            440
+          ],
+          "direction": "in",
+          "signal": "ResultSrc",
+          "width": 2
+        },
+        "MAIN.Branch": {
+          "xy": [
+            780,
+            255
+          ],
+          "direction": "out",
+          "signal": "Branch",
+          "width": 1
+        },
+        "PCCTRL.Branch": {
+          "xy": [
+            780,
+            245
+          ],
+          "direction": "in",
+          "signal": "Branch",
+          "width": 1
+        },
+        "MAIN.Jump": {
+          "xy": [
+            835,
+            255
+          ],
+          "direction": "out",
+          "signal": "Jump",
+          "width": 1
+        },
+        "PCCTRL.Jump": {
+          "xy": [
+            835,
+            245
+          ],
+          "direction": "in",
+          "signal": "Jump",
+          "width": 1
+        },
+        "MAIN.ALUOp": {
+          "xy": [
+            965,
+            288
+          ],
+          "direction": "out",
+          "signal": "ALUOp",
+          "width": "symbolic"
+        },
+        "ALUCTL.ALUOp": {
+          "xy": [
+            1335,
+            288
+          ],
+          "direction": "in",
+          "signal": "ALUOp",
+          "width": "symbolic"
+        },
+        "MAIN.ImmSrc": {
+          "xy": [
+            490,
+            320
+          ],
+          "direction": "out",
+          "signal": "ImmSrc",
+          "width": "symbolic"
+        },
+        "IMM.ImmSrc": {
+          "xy": [
+            530,
+            767
+          ],
+          "direction": "in",
+          "signal": "ImmSrc",
+          "width": "symbolic"
+        },
+        "MAIN.TargetBase": {
+          "xy": [
+            965,
+            274
+          ],
+          "direction": "out",
+          "signal": "TargetBase",
+          "width": "symbolic"
+        },
+        "TARGET.TargetBase": {
+          "xy": [
+            1150,
+            245
+          ],
+          "direction": "in",
+          "signal": "TargetBase",
+          "width": "symbolic"
+        },
+        "ALUCTL.ALUControl": {
+          "xy": [
+            1435,
+            380
+          ],
+          "direction": "out",
+          "signal": "ALUControl",
+          "width": "symbolic"
+        },
+        "ALU.ALUControl": {
+          "xy": [
+            1435,
+            445
+          ],
+          "direction": "in",
+          "signal": "ALUControl",
+          "width": "symbolic"
+        },
+        "RF.A": {
+          "xy": [
+            1040,
+            485
+          ],
+          "direction": "out",
+          "signal": "A",
+          "width": 32
+        },
+        "ALU.A": {
+          "xy": [
+            1350,
+            485
+          ],
+          "direction": "in",
+          "signal": "A",
+          "width": 32
+        },
+        "BR.A": {
+          "xy": [
+            1110,
+            764
+          ],
+          "direction": "in",
+          "signal": "A",
+          "width": 32
+        },
+        "TARGET.A": {
+          "xy": [
+            1080,
+            195
+          ],
+          "direction": "in",
+          "signal": "A",
+          "width": 32
+        },
+        "RF.B": {
+          "xy": [
+            1040,
+            550
+          ],
+          "direction": "out",
+          "signal": "B",
+          "width": 32
+        },
+        "SRC.B": {
+          "xy": [
+            1140,
+            550
+          ],
+          "direction": "in",
+          "signal": "B",
+          "width": 32
+        },
+        "BR.B": {
+          "xy": [
+            1110,
+            789
+          ],
+          "direction": "in",
+          "signal": "B",
+          "width": 32
+        },
+        "DMEM.B": {
+          "xy": [
+            1410,
+            803
+          ],
+          "direction": "in",
+          "signal": "B",
+          "width": 32
+        },
+        "SRC.ALUB": {
+          "xy": [
+            1250,
+            560
+          ],
+          "direction": "out",
+          "signal": "ALUB",
+          "width": 32
+        },
+        "ALU.ALUB": {
+          "xy": [
+            1350,
+            560
+          ],
+          "direction": "in",
+          "signal": "ALUB",
+          "width": 32
+        },
+        "IMM.Imm": {
+          "xy": [
+            705,
+            750
+          ],
+          "direction": "out",
+          "signal": "Imm",
+          "width": 32
+        },
+        "SRC.Imm": {
+          "xy": [
+            1140,
+            590
+          ],
+          "direction": "in",
+          "signal": "Imm",
+          "width": 32
+        },
+        "TARGET.Imm": {
+          "xy": [
+            1080,
+            218
+          ],
+          "direction": "in",
+          "signal": "Imm",
+          "width": 32
+        },
+        "BR.Taken": {
+          "xy": [
+            1320,
+            780
+          ],
+          "direction": "out",
+          "signal": "Taken",
+          "width": 1
+        },
+        "PCCTRL.Taken": {
+          "xy": [
+            890,
+            245
+          ],
+          "direction": "in",
+          "signal": "Taken",
+          "width": 1
+        },
+        "TARGET.Target": {
+          "xy": [
+            1305,
+            178
+          ],
+          "direction": "out",
+          "signal": "Target",
+          "width": 32
+        },
+        "NEXT.Target": {
+          "xy": [
+            215,
+            213
+          ],
+          "direction": "in",
+          "signal": "Target",
+          "width": 32
+        },
+        "ALU.ALUResult": {
+          "xy": [
+            1520,
+            500
+          ],
+          "direction": "out",
+          "signal": "ALUResult",
+          "width": 32
+        },
+        "DMEM.ALUResult": {
+          "xy": [
+            1410,
+            768
+          ],
+          "direction": "in",
+          "signal": "ALUResult",
+          "width": 32
+        },
+        "WB.ALUResult": {
+          "xy": [
+            1640,
+            500
+          ],
+          "direction": "in",
+          "signal": "ALUResult",
+          "width": 32
+        },
+        "DMEM.MemData": {
+          "xy": [
+            1580,
+            780
+          ],
+          "direction": "out",
+          "signal": "MemData",
+          "width": 32
+        },
+        "WB.MemData": {
+          "xy": [
+            1640,
+            540
+          ],
+          "direction": "in",
+          "signal": "MemData",
+          "width": 32
+        },
+        "WB.WBData": {
+          "xy": [
+            1755,
+            530
+          ],
+          "direction": "out",
+          "signal": "WBData",
+          "width": 32
+        },
+        "RF.WBData": {
+          "xy": [
+            820,
+            595
+          ],
+          "direction": "in",
+          "signal": "WBData",
+          "width": 32
+        }
+      },
+      "connections": [
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-01",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-01",
+          "source": "PC.PC",
+          "destination": "IMEM.PC",
+          "signal": "PC",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              205,
+              478
+            ],
+            [
+              275,
+              478
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-02",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-02",
+          "source": "PC.PC",
+          "destination": "ADD4.PC",
+          "signal": "PC",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              205,
+              478
+            ],
+            [
+              240,
+              478
+            ],
+            [
+              240,
+              177
+            ],
+            [
+              280,
+              177
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-03",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-03",
+          "source": "PC.PC",
+          "destination": "TARGET.PC",
+          "signal": "PC",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              205,
+              478
+            ],
+            [
+              240,
+              478
+            ],
+            [
+              240,
+              177
+            ],
+            [
+              262,
+              177
+            ],
+            [
+              262,
+              126
+            ],
+            [
+              1000,
+              126
+            ],
+            [
+              1000,
+              157
+            ],
+            [
+              1080,
+              157
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-04",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-04",
+          "source": "ADD4.PC4",
+          "destination": "NEXT.PC4",
+          "signal": "PC4",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              420,
+              177
+            ],
+            [
+              444,
+              177
+            ],
+            [
+              444,
+              115
+            ],
+            [
+              225,
+              115
+            ],
+            [
+              225,
+              172
+            ],
+            [
+              215,
+              172
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-05",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-05",
+          "source": "ADD4.PC4",
+          "destination": "WB.PC4",
+          "signal": "PC4",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              420,
+              177
+            ],
+            [
+              444,
+              177
+            ],
+            [
+              444,
+              115
+            ],
+            [
+              1619,
+              115
+            ],
+            [
+              1619,
+              580
+            ],
+            [
+              1640,
+              580
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-06",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-06",
+          "source": "NEXT.NextPC",
+          "destination": "PC.NextPC",
+          "signal": "NextPC",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              55,
+              194
+            ],
+            [
+              30,
+              194
+            ],
+            [
+              30,
+              478
+            ],
+            [
+              75,
+              478
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-07",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-07",
+          "source": "PCCTRL.PCSrc",
+          "destination": "NEXT.PCSrc",
+          "signal": "PCSrc",
+          "width": 1,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              730,
+              177
+            ],
+            [
+              705,
+              177
+            ],
+            [
+              705,
+              248
+            ],
+            [
+              477,
+              248
+            ],
+            [
+              477,
+              272
+            ],
+            [
+              135,
+              272
+            ],
+            [
+              135,
+              260
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-08",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-08",
+          "source": "IMEM.Instr",
+          "destination": "FIELDS.Instr",
+          "signal": "Instr",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              450,
+              478
+            ],
+            [
+              510,
+              478
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-09",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-09",
+          "source": "IMEM.Instr",
+          "destination": "IMM.Instr",
+          "signal": "Instr",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              450,
+              478
+            ],
+            [
+              479,
+              478
+            ],
+            [
+              479,
+              723
+            ],
+            [
+              530,
+              723
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-10",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-10",
+          "source": "FIELDS.rs1",
+          "destination": "RF.rs1",
+          "signal": "rs1 [19:15]",
+          "width": 5,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              695,
+              472
+            ],
+            [
+              820,
+              472
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-11",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-11",
+          "source": "FIELDS.rs2",
+          "destination": "RF.rs2",
+          "signal": "rs2 [24:20]",
+          "width": 5,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              695,
+              515
+            ],
+            [
+              820,
+              515
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-12",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-12",
+          "source": "FIELDS.rd",
+          "destination": "RF.rd",
+          "signal": "rd [11:7]",
+          "width": 5,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              695,
+              558
+            ],
+            [
+              820,
+              558
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-13",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-13",
+          "source": "FIELDS.opcode",
+          "destination": "MAIN.opcode",
+          "signal": "opcode [6:0]",
+          "width": 7,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              550,
+              395
+            ],
+            [
+              550,
+              355
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-14",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-14",
+          "source": "FIELDS.funct3",
+          "destination": "MAIN.funct3",
+          "signal": "funct3 [14:12]",
+          "width": 3,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              595,
+              395
+            ],
+            [
+              595,
+              355
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-15",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-15",
+          "source": "FIELDS.funct7",
+          "destination": "MAIN.funct7",
+          "signal": "funct7 [31:25]",
+          "width": 7,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              640,
+              395
+            ],
+            [
+              640,
+              355
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-16",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-16",
+          "source": "FIELDS.funct3",
+          "destination": "BR.funct3",
+          "signal": "funct3 [14:12]",
+          "width": 3,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              595,
+              395
+            ],
+            [
+              595,
+              380
+            ],
+            [
+              764,
+              380
+            ],
+            [
+              764,
+              811
+            ],
+            [
+              1110,
+              811
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-17",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-17",
+          "source": "MAIN.RegWrite",
+          "destination": "RF.RegWrite",
+          "signal": "RegWrite",
+          "width": 1,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              910,
+              355
+            ],
+            [
+              910,
+              425
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-18",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-18",
+          "source": "MAIN.ALUSrc",
+          "destination": "SRC.ALUSrc",
+          "signal": "ALUSrc",
+          "width": 1,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              965,
+              312
+            ],
+            [
+              986,
+              312
+            ],
+            [
+              986,
+              367
+            ],
+            [
+              1052,
+              367
+            ],
+            [
+              1052,
+              680
+            ],
+            [
+              1195,
+              680
+            ],
+            [
+              1195,
+              630
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-19",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-19",
+          "source": "MAIN.MemRead",
+          "destination": "DMEM.MemRead",
+          "signal": "MemRead",
+          "width": 1,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              965,
+              323
+            ],
+            [
+              1000,
+              323
+            ],
+            [
+              1000,
+              379
+            ],
+            [
+              1048,
+              379
+            ],
+            [
+              1048,
+              665
+            ],
+            [
+              1460,
+              665
+            ],
+            [
+              1460,
+              730
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-20",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-20",
+          "source": "MAIN.MemWrite",
+          "destination": "DMEM.MemWrite",
+          "signal": "MemWrite",
+          "width": 1,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              965,
+              334
+            ],
+            [
+              1014,
+              334
+            ],
+            [
+              1014,
+              390
+            ],
+            [
+              1044,
+              390
+            ],
+            [
+              1044,
+              650
+            ],
+            [
+              1515,
+              650
+            ],
+            [
+              1515,
+              730
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-21",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-21",
+          "source": "MAIN.ResultSrc",
+          "destination": "WB.ResultSrc",
+          "signal": "ResultSrc",
+          "width": 2,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              965,
+              301
+            ],
+            [
+              1250,
+              301
+            ],
+            [
+              1250,
+              264
+            ],
+            [
+              1670,
+              264
+            ],
+            [
+              1670,
+              440
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-22",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-22",
+          "source": "MAIN.Branch",
+          "destination": "PCCTRL.Branch",
+          "signal": "Branch",
+          "width": 1,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              780,
+              255
+            ],
+            [
+              780,
+              245
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-23",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-23",
+          "source": "MAIN.Jump",
+          "destination": "PCCTRL.Jump",
+          "signal": "Jump",
+          "width": 1,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              835,
+              255
+            ],
+            [
+              835,
+              245
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-24",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-24",
+          "source": "MAIN.ALUOp",
+          "destination": "ALUCTL.ALUOp",
+          "signal": "ALUOp",
+          "width": "symbolic",
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              965,
+              288
+            ],
+            [
+              1335,
+              288
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-25",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-25",
+          "source": "MAIN.ImmSrc",
+          "destination": "IMM.ImmSrc",
+          "signal": "ImmSrc",
+          "width": "symbolic",
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              490,
+              320
+            ],
+            [
+              462,
+              320
+            ],
+            [
+              462,
+              767
+            ],
+            [
+              530,
+              767
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-26",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-26",
+          "source": "MAIN.TargetBase",
+          "destination": "TARGET.TargetBase",
+          "signal": "TargetBase",
+          "width": "symbolic",
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              965,
+              274
+            ],
+            [
+              1150,
+              274
+            ],
+            [
+              1150,
+              245
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-27",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-27",
+          "source": "ALUCTL.ALUControl",
+          "destination": "ALU.ALUControl",
+          "signal": "ALUControl",
+          "width": "symbolic",
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              1435,
+              380
+            ],
+            [
+              1435,
+              445
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-28",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-28",
+          "source": "RF.A",
+          "destination": "ALU.A",
+          "signal": "A",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              1040,
+              485
+            ],
+            [
+              1350,
+              485
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-29",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-29",
+          "source": "RF.A",
+          "destination": "BR.A",
+          "signal": "A",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              1040,
+              485
+            ],
+            [
+              1060,
+              485
+            ],
+            [
+              1060,
+              764
+            ],
+            [
+              1110,
+              764
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-30",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-30",
+          "source": "RF.A",
+          "destination": "TARGET.A",
+          "signal": "A",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              1040,
+              485
+            ],
+            [
+              1060,
+              485
+            ],
+            [
+              1060,
+              195
+            ],
+            [
+              1080,
+              195
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-31",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-31",
+          "source": "RF.B",
+          "destination": "SRC.B",
+          "signal": "B",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              1040,
+              550
+            ],
+            [
+              1140,
+              550
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-32",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-32",
+          "source": "RF.B",
+          "destination": "BR.B",
+          "signal": "B",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              1040,
+              550
+            ],
+            [
+              1075,
+              550
+            ],
+            [
+              1075,
+              789
+            ],
+            [
+              1110,
+              789
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-33",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-33",
+          "source": "RF.B",
+          "destination": "DMEM.B",
+          "signal": "B",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              1040,
+              550
+            ],
+            [
+              1075,
+              550
+            ],
+            [
+              1075,
+              706
+            ],
+            [
+              1360,
+              706
+            ],
+            [
+              1360,
+              803
+            ],
+            [
+              1410,
+              803
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-34",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-34",
+          "source": "SRC.ALUB",
+          "destination": "ALU.ALUB",
+          "signal": "ALUB",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              1250,
+              560
+            ],
+            [
+              1350,
+              560
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-35",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-35",
+          "source": "IMM.Imm",
+          "destination": "SRC.Imm",
+          "signal": "Imm",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              705,
+              750
+            ],
+            [
+              1090,
+              750
+            ],
+            [
+              1090,
+              590
+            ],
+            [
+              1140,
+              590
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-36",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-36",
+          "source": "IMM.Imm",
+          "destination": "TARGET.Imm",
+          "signal": "Imm",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              705,
+              750
+            ],
+            [
+              1090,
+              750
+            ],
+            [
+              1090,
+              590
+            ],
+            [
+              1100,
+              590
+            ],
+            [
+              1100,
+              396
+            ],
+            [
+              1045,
+              396
+            ],
+            [
+              1045,
+              218
+            ],
+            [
+              1080,
+              218
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-37",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-37",
+          "source": "BR.Taken",
+          "destination": "PCCTRL.Taken",
+          "signal": "Taken",
+          "width": 1,
+          "classification": "control",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              1320,
+              780
+            ],
+            [
+              1335,
+              780
+            ],
+            [
+              1335,
+              698
+            ],
+            [
+              780,
+              698
+            ],
+            [
+              780,
+              406
+            ],
+            [
+              742,
+              406
+            ],
+            [
+              742,
+              361
+            ],
+            [
+              975,
+              361
+            ],
+            [
+              975,
+              250
+            ],
+            [
+              890,
+              250
+            ],
+            [
+              890,
+              245
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-38",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-38",
+          "source": "TARGET.Target",
+          "destination": "NEXT.Target",
+          "signal": "Target",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              1305,
+              178
+            ],
+            [
+              1321,
+              178
+            ],
+            [
+              1321,
+              94
+            ],
+            [
+              254,
+              94
+            ],
+            [
+              254,
+              213
+            ],
+            [
+              215,
+              213
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-39",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-39",
+          "source": "ALU.ALUResult",
+          "destination": "DMEM.ALUResult",
+          "signal": "ALUResult",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              1520,
+              500
+            ],
+            [
+              1550,
+              500
+            ],
+            [
+              1550,
+              625
+            ],
+            [
+              1390,
+              625
+            ],
+            [
+              1390,
+              768
+            ],
+            [
+              1410,
+              768
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-40",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-40",
+          "source": "ALU.ALUResult",
+          "destination": "WB.ALUResult",
+          "signal": "ALUResult",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              1520,
+              500
+            ],
+            [
+              1640,
+              500
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-41",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-41",
+          "source": "DMEM.MemData",
+          "destination": "WB.MemData",
+          "signal": "MemData",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              1580,
+              780
+            ],
+            [
+              1600,
+              780
+            ],
+            [
+              1600,
+              540
+            ],
+            [
+              1640,
+              540
+            ]
+          ]
+        },
+        {
+          "id": "MIN_SINGLE_CYCLE_DATAPATH-42",
+          "svg_wire_id": "MIN_SINGLE_CYCLE_DATAPATH-42",
+          "source": "WB.WBData",
+          "destination": "RF.WBData",
+          "signal": "WBData",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              1755,
+              530
+            ],
+            [
+              1772,
+              530
+            ],
+            [
+              1772,
+              885
+            ],
+            [
+              795,
+              885
+            ],
+            [
+              795,
+              595
+            ],
+            [
+              820,
+              595
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "file": "figures/MIN_ALU_DETAIL.svg",
+      "canvas": [
+        1400,
+        730
+      ],
+      "components": {
+        "LT": {
+          "rect": [
+            410,
+            233,
+            242,
+            110
+          ],
+          "heading": "Signed SLT condition",
+          "lines": [
+            "Existing predicate",
+            "LT = signed(A) < signed(ALUB)"
+          ],
+          "style": "base"
+        },
+        "MINSEL": {
+          "rect": [
+            730,
+            320,
+            195,
+            127
+          ],
+          "heading": "MIN operand MUX",
+          "lines": [
+            "1: A   0: ALUB",
+            "32-bit selection"
+          ],
+          "style": "added"
+        },
+        "OTHER": {
+          "rect": [
+            490,
+            487,
+            240,
+            95
+          ],
+          "heading": "Other ALU functions",
+          "lines": [
+            "ADD, AND, OR, \u2026"
+          ],
+          "style": "inactive"
+        },
+        "SLTVAL": {
+          "rect": [
+            733,
+            190,
+            185,
+            70
+          ],
+          "heading": "SLT result",
+          "lines": [
+            "zero_extend(LT)"
+          ],
+          "style": "inactive"
+        },
+        "ALUOUT": {
+          "rect": [
+            1041,
+            310,
+            205,
+            160
+          ],
+          "heading": "ALU result selector",
+          "lines": [
+            "MIN: MinValue",
+            "SLT: zero-extended LT",
+            "other: base results"
+          ],
+          "style": "extended"
+        }
+      },
+      "ports": {
+        "IN.A": {
+          "xy": [
+            52,
+            170
+          ],
+          "direction": "out",
+          "signal": "A",
+          "width": 32
+        },
+        "LT.A": {
+          "xy": [
+            410,
+            260
+          ],
+          "direction": "in",
+          "signal": "A",
+          "width": 32
+        },
+        "MINSEL.A": {
+          "xy": [
+            730,
+            360
+          ],
+          "direction": "in",
+          "signal": "A",
+          "width": 32
+        },
+        "OTHER.A": {
+          "xy": [
+            490,
+            514
+          ],
+          "direction": "in",
+          "signal": "A",
+          "width": 32
+        },
+        "IN.ALUB": {
+          "xy": [
+            52,
+            398
+          ],
+          "direction": "out",
+          "signal": "ALUB",
+          "width": 32
+        },
+        "LT.ALUB": {
+          "xy": [
+            410,
+            308
+          ],
+          "direction": "in",
+          "signal": "ALUB",
+          "width": 32
+        },
+        "MINSEL.ALUB": {
+          "xy": [
+            730,
+            398
+          ],
+          "direction": "in",
+          "signal": "ALUB",
+          "width": 32
+        },
+        "OTHER.ALUB": {
+          "xy": [
+            490,
+            552
+          ],
+          "direction": "in",
+          "signal": "ALUB",
+          "width": 32
+        },
+        "LT.LT": {
+          "xy": [
+            652,
+            286
+          ],
+          "direction": "out",
+          "signal": "LT",
+          "width": 1
+        },
+        "MINSEL.LT": {
+          "xy": [
+            820,
+            320
+          ],
+          "direction": "in",
+          "signal": "LT",
+          "width": 1
+        },
+        "SLTVAL.LT": {
+          "xy": [
+            795,
+            260
+          ],
+          "direction": "in",
+          "signal": "LT",
+          "width": 1
+        },
+        "SLTVAL.SLTValue": {
+          "xy": [
+            918,
+            224
+          ],
+          "direction": "out",
+          "signal": "SLTValue",
+          "width": 32
+        },
+        "ALUOUT.SLTValue": {
+          "xy": [
+            1041,
+            392
+          ],
+          "direction": "in",
+          "signal": "SLTValue",
+          "width": 32
+        },
+        "MINSEL.MinValue": {
+          "xy": [
+            925,
+            360
+          ],
+          "direction": "out",
+          "signal": "MinValue",
+          "width": 32
+        },
+        "ALUOUT.MinValue": {
+          "xy": [
+            1041,
+            360
+          ],
+          "direction": "in",
+          "signal": "MinValue",
+          "width": 32
+        },
+        "OTHER.BaseValue": {
+          "xy": [
+            730,
+            534
+          ],
+          "direction": "out",
+          "signal": "BaseValue",
+          "width": 32
+        },
+        "ALUOUT.BaseValue": {
+          "xy": [
+            1041,
+            430
+          ],
+          "direction": "in",
+          "signal": "BaseValue",
+          "width": 32
+        },
+        "IN.ALUControl": {
+          "xy": [
+            1085,
+            80
+          ],
+          "direction": "out",
+          "signal": "ALUControl",
+          "width": "symbolic"
+        },
+        "ALUOUT.ALUControl": {
+          "xy": [
+            1085,
+            310
+          ],
+          "direction": "in",
+          "signal": "ALUControl",
+          "width": "symbolic"
+        },
+        "ALUOUT.ALUResult": {
+          "xy": [
+            1246,
+            360
+          ],
+          "direction": "out",
+          "signal": "ALUResult",
+          "width": 32
+        },
+        "OUT.ALUResult": {
+          "xy": [
+            1371,
+            360
+          ],
+          "direction": "in",
+          "signal": "ALUResult",
+          "width": 32
+        }
+      },
+      "connections": [
+        {
+          "id": "MIN_ALU_DETAIL-01",
+          "svg_wire_id": "MIN_ALU_DETAIL-01",
+          "source": "IN.A",
+          "destination": "LT.A",
+          "signal": "A",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              52,
+              170
+            ],
+            [
+              295,
+              170
+            ],
+            [
+              295,
+              260
+            ],
+            [
+              410,
+              260
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-02",
+          "svg_wire_id": "MIN_ALU_DETAIL-02",
+          "source": "IN.A",
+          "destination": "MINSEL.A",
+          "signal": "A",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              52,
+              170
+            ],
+            [
+              295,
+              170
+            ],
+            [
+              295,
+              260
+            ],
+            [
+              340,
+              260
+            ],
+            [
+              340,
+              360
+            ],
+            [
+              730,
+              360
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-03",
+          "svg_wire_id": "MIN_ALU_DETAIL-03",
+          "source": "IN.A",
+          "destination": "OTHER.A",
+          "signal": "A",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              52,
+              170
+            ],
+            [
+              295,
+              170
+            ],
+            [
+              295,
+              260
+            ],
+            [
+              340,
+              260
+            ],
+            [
+              340,
+              514
+            ],
+            [
+              490,
+              514
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-04",
+          "svg_wire_id": "MIN_ALU_DETAIL-04",
+          "source": "IN.ALUB",
+          "destination": "LT.ALUB",
+          "signal": "ALUB",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              52,
+              398
+            ],
+            [
+              320,
+              398
+            ],
+            [
+              320,
+              308
+            ],
+            [
+              410,
+              308
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-05",
+          "svg_wire_id": "MIN_ALU_DETAIL-05",
+          "source": "IN.ALUB",
+          "destination": "MINSEL.ALUB",
+          "signal": "ALUB",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              52,
+              398
+            ],
+            [
+              730,
+              398
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-06",
+          "svg_wire_id": "MIN_ALU_DETAIL-06",
+          "source": "IN.ALUB",
+          "destination": "OTHER.ALUB",
+          "signal": "ALUB",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              52,
+              398
+            ],
+            [
+              320,
+              398
+            ],
+            [
+              320,
+              552
+            ],
+            [
+              490,
+              552
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-07",
+          "svg_wire_id": "MIN_ALU_DETAIL-07",
+          "source": "LT.LT",
+          "destination": "MINSEL.LT",
+          "signal": "LT",
+          "width": 1,
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              652,
+              286
+            ],
+            [
+              820,
+              286
+            ],
+            [
+              820,
+              320
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-08",
+          "svg_wire_id": "MIN_ALU_DETAIL-08",
+          "source": "LT.LT",
+          "destination": "SLTVAL.LT",
+          "signal": "LT",
+          "width": 1,
+          "classification": "control",
+          "active": false,
+          "style": "control",
+          "points": [
+            [
+              652,
+              286
+            ],
+            [
+              795,
+              286
+            ],
+            [
+              795,
+              260
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-09",
+          "svg_wire_id": "MIN_ALU_DETAIL-09",
+          "source": "SLTVAL.SLTValue",
+          "destination": "ALUOUT.SLTValue",
+          "signal": "SLTValue",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              918,
+              224
+            ],
+            [
+              955,
+              224
+            ],
+            [
+              955,
+              392
+            ],
+            [
+              1041,
+              392
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-10",
+          "svg_wire_id": "MIN_ALU_DETAIL-10",
+          "source": "MINSEL.MinValue",
+          "destination": "ALUOUT.MinValue",
+          "signal": "MinValue",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              925,
+              360
+            ],
+            [
+              1041,
+              360
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-11",
+          "svg_wire_id": "MIN_ALU_DETAIL-11",
+          "source": "OTHER.BaseValue",
+          "destination": "ALUOUT.BaseValue",
+          "signal": "BaseValue",
+          "width": 32,
+          "classification": "data",
+          "active": false,
+          "style": "inactive",
+          "points": [
+            [
+              730,
+              534
+            ],
+            [
+              969,
+              534
+            ],
+            [
+              969,
+              430
+            ],
+            [
+              1041,
+              430
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-12",
+          "svg_wire_id": "MIN_ALU_DETAIL-12",
+          "source": "IN.ALUControl",
+          "destination": "ALUOUT.ALUControl",
+          "signal": "ALUControl",
+          "width": "symbolic",
+          "classification": "control",
+          "active": true,
+          "style": "control",
+          "points": [
+            [
+              1085,
+              80
+            ],
+            [
+              1085,
+              310
+            ]
+          ]
+        },
+        {
+          "id": "MIN_ALU_DETAIL-13",
+          "svg_wire_id": "MIN_ALU_DETAIL-13",
+          "source": "ALUOUT.ALUResult",
+          "destination": "OUT.ALUResult",
+          "signal": "ALUResult",
+          "width": 32,
+          "classification": "data",
+          "active": true,
+          "style": "data",
+          "points": [
+            [
+              1246,
+              360
+            ],
+            [
+              1371,
+              360
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "muxes": {
+    "NEXT": {
+      "0": "PC4",
+      "1": "Target"
+    },
+    "SRC": {
+      "0": "B",
+      "1": "Imm"
+    },
+    "WB": {
+      "00": "ALUResult",
+      "01": "MemData",
+      "10": "PC4"
+    },
+    "MINSEL": {
+      "0": "ALUB",
+      "1": "A"
+    },
+    "ALUOUT": {
+      "MIN": "MinValue",
+      "SLT": "SLTValue"
+    }
+  }
+}

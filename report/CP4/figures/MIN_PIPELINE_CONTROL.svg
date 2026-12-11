@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="610" viewBox="0 0 1280 610" font-family="Arial, sans-serif">
+<defs><marker id="data" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#087875"/></marker><marker id="ctl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7949a4"/></marker><marker id="off" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#657386"/></marker><marker id="stall" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a05313"/></marker></defs><rect width="100%" height="100%" fill="#f4f8fb"/>
+<text x="30" y="43" font-size="29" text-anchor="start" font-weight="700" fill="#162841">02   Register payload and control consumption</text>
+<text x="30" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#162841">Vertical arrows identify local consumers. Horizontal arrows carry the instruction&#x27;s valid state and surviving fields.</text>
+<line x1="32" y1="585" x2="64" y2="585" stroke="#087875" stroke-width="2.3" fill="none"/>
+<text x="74" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Active data / stage</text>
+<line x1="277" y1="585" x2="309" y2="585" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4"/>
+<text x="319" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Control / forwarding</text>
+<line x1="522" y1="585" x2="554" y2="585" stroke="#657386" stroke-width="2.3" fill="none" stroke-dasharray="8 5"/>
+<text x="564" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Inactive / invalid</text>
+<line x1="767" y1="585" x2="799" y2="585" stroke="#a05313" stroke-width="2.3" fill="none" stroke-dasharray="8 4"/>
+<text x="809" y="590" font-size="14" text-anchor="start" font-weight="400" fill="#162841">Hold / squash</text>
+<rect id="r0" x="30" y="130" width="275" height="190" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="167.5" y="194.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">IF/ID</text>
+<text x="167.5" y="212.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">Instruction [32]</text>
+<text x="167.5" y="230.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">PC [32]</text>
+<text x="167.5" y="248.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">PC+4 [32]</text>
+<text x="167.5" y="266.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">valid [1]</text>
+<rect id="local0" x="30" y="390" width="275" height="100" rx="6" fill="#ffffff" stroke="#7949a4"/>
+<text x="167.5" y="436.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID extracts rs1 / rs2 / rd</text>
+<text x="167.5" y="454.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">RF read + main decode</text>
+<polyline id="consume0" points="167,320 167,390" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<rect id="r1" x="345" y="130" width="275" height="190" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="482.5" y="176.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">ID/EX</text>
+<text x="482.5" y="194.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">A, B, PC, PC+4, imm [32 each]</text>
+<text x="482.5" y="212.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">rs1, rs2, rd [5 each]; valid [1]</text>
+<text x="482.5" y="230.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALUOp; ALUSrc=0</text>
+<text x="482.5" y="248.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">Branch=0; Jump=0</text>
+<text x="482.5" y="266.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">MemRead=0; MemWrite=0</text>
+<text x="482.5" y="284.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">RegWrite=1; ResultSrc=00</text>
+<rect id="local1" x="345" y="390" width="275" height="100" rx="6" fill="#ffffff" stroke="#7949a4"/>
+<text x="482.5" y="427.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX consumes ALUSrc + ALUOp</text>
+<text x="482.5" y="445.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALU decoder produces MIN</text>
+<text x="482.5" y="463.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">Branch/Jump derive redirect [R]</text>
+<polyline id="consume1" points="482,320 482,390" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="pipeline1" points="305,225 345,225" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<rect id="r2" x="660" y="130" width="275" height="190" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="797.5" y="194.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">EX/MEM</text>
+<text x="797.5" y="212.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALUResult, store data, PC+4 [32 each]</text>
+<text x="797.5" y="230.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">rd [5]; valid [1]</text>
+<text x="797.5" y="248.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">MemRead=0; MemWrite=0</text>
+<text x="797.5" y="266.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">RegWrite=1; ResultSrc=00</text>
+<rect id="local2" x="660" y="390" width="275" height="100" rx="6" fill="#ffffff" stroke="#7949a4"/>
+<text x="797.5" y="436.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM consumes memory enables</text>
+<text x="797.5" y="454.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">MIN carries ALUResult through</text>
+<polyline id="consume2" points="797,320 797,390" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="pipeline2" points="620,225 660,225" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<rect id="r3" x="975" y="130" width="275" height="190" rx="6" fill="#ffffff" stroke="#087875"/>
+<text x="1112.5" y="203.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">MEM/WB</text>
+<text x="1112.5" y="221.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">ALUResult, read data, PC+4 [32 each]</text>
+<text x="1112.5" y="239.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">rd [5]; valid [1]</text>
+<text x="1112.5" y="257.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">RegWrite=1; ResultSrc=00</text>
+<rect id="local3" x="975" y="390" width="275" height="100" rx="6" fill="#ffffff" stroke="#7949a4"/>
+<text x="1112.5" y="436.0" font-size="14" text-anchor="middle" font-weight="700" fill="#162841">WB selects ALU result</text>
+<text x="1112.5" y="454.0" font-size="14" text-anchor="middle" font-weight="400" fill="#162841">RF gates write using valid / rd</text>
+<polyline id="consume3" points="1112,320 1112,390" stroke="#7949a4" stroke-width="2.3" fill="none" stroke-dasharray="3 4" marker-end="url(#ctl)"/>
+<polyline id="pipeline3" points="935,225 975,225" stroke="#087875" stroke-width="2.3" fill="none" marker-end="url(#data)"/>
+<text x="30" y="527" font-size="15" text-anchor="start" font-weight="400" fill="#162841">Valid = 0 marks a bubble. ID hold keeps IF/ID and PC; taken redirect clears IF/ID and ID/EX.</text>
+<text x="30" y="554" font-size="15" text-anchor="start" font-weight="400" fill="#162841">Control bits are 1 bit except ResultSrc [2] and symbolic ALUOp. [R] returns to IF; MIN does not assert it.</text>
+</svg>

@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="970" viewBox="0 0 1920 970">
+<title>Figure 1  |  MIN single-cycle datapath</title>
+<desc>Continuous processor wiring. Filled dots indicate branches. Gapped crossings are unconnected.</desc>
+<rect width="1920" height="970" fill="white"/>
+<text x="32" y="42" font-family="Segoe UI" font-size="30" font-weight="700" fill="#14283e" text-anchor="start">Figure 1  |  MIN single-cycle datapath</text>
+<text x="33" y="69" font-family="Segoe UI" font-size="17" font-weight="400" fill="#14283e" text-anchor="start">RV32I educational model  ·  Historical custom-0 encoding  ·  ALU implementation concept in Figure 2</text>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-03" data-signal="PC" data-logical-d="M205 478 L240 478 L240 177 L262 177 L262 126 L1000 126 L1000 157 L1160 157">
+<path d="M205 478 L240 478 L240 177 L262 177 L262 126 L439.5 126" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M448.5 126 L1000 126 L1000 157 L1160 157" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="595.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-05" data-signal="PC4" data-logical-d="M420 177 L444 177 L444 115 L1739 115 L1739 580 L1760 580">
+<path d="M420 177 L444 177 L444 115 L1739 115 L1739 259.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1739 268.5 L1739 495.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1534.5"/>
+<path d="M1739 504.5 L1739 535.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1770.5"/>
+<path d="M1739 544.5 L1739 580 L1760 580" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1810.5"/>
+<path d="M1438.5 115 L1443.5 115" fill="none" stroke="#677785" stroke-width="2.5"/>
+</g>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-09" data-signal="Instr" d="M450 478 L479 478 L479 723 L530 723" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-16" data-signal="funct3 [14:12]" data-logical-d="M595 395 L595 380 L764 380 L764 811 L1230 811">
+<path d="M595 395 L595 380 L635.5 380" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M644.5 380 L764 380 L764 401.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="64.5"/>
+<path d="M764 410.5 L764 467.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="214.5"/>
+<path d="M764 476.5 L764 510.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="280.5"/>
+<path d="M764 519.5 L764 553.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="323.5"/>
+<path d="M764 562.5 L764 745.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="366.5"/>
+<path d="M764 754.5 L764 811 L790.5 811" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="558.5"/>
+<path d="M799.5 811 L1230 811" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="650.5"/>
+<path d="M739.5 380 L744.5 380" fill="none" stroke="#677785" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-29" data-signal="A" data-logical-d="M1040 485 L1100 485 L1100 764 L1230 764">
+<path d="M1040 485 L1100 485 L1100 545.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1100 554.5 L1100 645.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="129.5"/>
+<path d="M1100 654.5 L1100 660.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="229.5"/>
+<path d="M1100 669.5 L1100 675.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="244.5"/>
+<path d="M1100 684.5 L1100 693.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="259.5"/>
+<path d="M1100 702.5 L1100 745.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="277.5"/>
+<path d="M1100 754.5 L1100 764 L1230 764" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="329.5"/>
+<path d="M1142.5 764 L1147.5 764" fill="none" stroke="#677785" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-30" data-signal="A" data-logical-d="M1040 485 L1100 485 L1100 195 L1160 195">
+<path d="M1040 485 L1100 485 L1100 400.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1100 391.5 L1100 305.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="153.5"/>
+<path d="M1100 296.5 L1100 292.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="248.5"/>
+<path d="M1100 283.5 L1100 278.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="261.5"/>
+<path d="M1100 269.5 L1100 222.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="275.5"/>
+<path d="M1100 213.5 L1100 195 L1160 195" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="331.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-32" data-signal="B" data-logical-d="M1040 550 L1145 550 L1145 789 L1230 789">
+<path d="M1040 550 L1145 550 L1145 645.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1145 654.5 L1145 660.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="209.5"/>
+<path d="M1145 669.5 L1145 675.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="224.5"/>
+<path d="M1145 684.5 L1145 693.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="239.5"/>
+<path d="M1145 702.5 L1145 745.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="257.5"/>
+<path d="M1145 754.5 L1145 759.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="309.5"/>
+<path d="M1145 768.5 L1145 789 L1230 789" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="323.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-33" data-signal="B" data-logical-d="M1040 550 L1145 550 L1145 706 L1480 706 L1480 803 L1560 803">
+<path d="M1040 550 L1145 550 L1145 645.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1145 654.5 L1145 660.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="209.5"/>
+<path d="M1145 669.5 L1145 675.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="224.5"/>
+<path d="M1145 684.5 L1145 693.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="239.5"/>
+<path d="M1145 702.5 L1145 706 L1480 706 L1480 803 L1560 803" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="257.5"/>
+<path d="M1187.5 706 L1192.5 706" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1452.5 706 L1457.5 706" fill="none" stroke="#677785" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-35" data-signal="Imm" data-logical-d="M705 750 L1190 750 L1190 590 L1260 590">
+<path d="M705 750 L790.5 750" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M799.5 750 L1190 750 L1190 710.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="94.5"/>
+<path d="M1190 701.5 L1190 702.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="533.5"/>
+<path d="M1190 693.5 L1190 684.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="541.5"/>
+<path d="M1190 675.5 L1190 669.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="559.5"/>
+<path d="M1190 660.5 L1190 654.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="574.5"/>
+<path d="M1190 645.5 L1190 590 L1260 590" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="589.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-36" data-signal="Imm" data-logical-d="M705 750 L1190 750 L1190 590 L1220 590 L1220 396 L1055 396 L1055 218 L1160 218">
+<path d="M705 750 L790.5 750" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M799.5 750 L1190 750 L1190 710.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="94.5"/>
+<path d="M1190 701.5 L1190 702.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="533.5"/>
+<path d="M1190 693.5 L1190 684.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="541.5"/>
+<path d="M1190 675.5 L1190 669.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="559.5"/>
+<path d="M1190 660.5 L1190 654.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="574.5"/>
+<path d="M1190 645.5 L1190 590 L1220 590 L1220 554.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="589.5"/>
+<path d="M1220 545.5 L1220 489.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="719.5"/>
+<path d="M1220 480.5 L1220 396 L1055 396 L1055 383.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="784.5"/>
+<path d="M1055 374.5 L1055 371.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1055.5"/>
+<path d="M1055 362.5 L1055 305.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1067.5"/>
+<path d="M1055 296.5 L1055 292.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1133.5"/>
+<path d="M1055 283.5 L1055 278.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1146.5"/>
+<path d="M1055 269.5 L1055 218 L1160 218" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1160.5"/>
+<path d="M761.5 750 L766.5 750" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1097.5 750 L1102.5 750" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1142.5 750 L1147.5 750" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1102.5 396 L1097.5 396" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1078.5 396 L1073.5 396" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1066.5 396 L1061.5 396" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1097.5 218 L1102.5 218" fill="none" stroke="#677785" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-37" data-signal="Taken" data-logical-d="M1440 780 L1455 780 L1455 698 L780 698 L780 406 L742 406 L742 361 L975 361 L975 250 L890 250 L890 245">
+<path d="M1440 780 L1455 780 L1455 710.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1455 701.5 L1455 698 L799.5 698" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="93.5"/>
+<path d="M790.5 698 L780 698 L780 562.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="761.5"/>
+<path d="M780 553.5 L780 519.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="916.5"/>
+<path d="M780 510.5 L780 476.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="959.5"/>
+<path d="M780 467.5 L780 406 L742 406 L742 384.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1002.5"/>
+<path d="M742 375.5 L742 361 L975 361 L975 338.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1132.5"/>
+<path d="M975 329.5 L975 327.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1411.5"/>
+<path d="M975 318.5 L975 316.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1422.5"/>
+<path d="M975 307.5 L975 305.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1433.5"/>
+<path d="M975 296.5 L975 292.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1444.5"/>
+<path d="M975 283.5 L975 278.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1457.5"/>
+<path d="M975 269.5 L975 250 L890 250 L890 245" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1471.5"/>
+<path d="M1102.5 698 L1097.5 698" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1147.5 698 L1142.5 698" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M1192.5 698 L1187.5 698" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M766.5 406 L761.5 406" fill="none" stroke="#677785" stroke-width="2.5"/>
+<path d="M907.5 361 L912.5 361" fill="none" stroke="#677785" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-38" data-signal="Target" data-logical-d="M1425 178 L1441 178 L1441 94 L254 94 L254 213 L215 213">
+<path d="M1425 178 L1441 178 L1441 119.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1441 110.5 L1441 94 L254 94 L254 110.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="83.5"/>
+<path d="M254 119.5 L254 172.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1312.5"/>
+<path d="M254 181.5 L254 213 L244.5 213" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1374.5"/>
+<path d="M235.5 213 L215 213" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="1424.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-39" data-signal="ALUResult" data-logical-d="M1640 500 L1670 500 L1670 625 L1510 625 L1510 768 L1560 768">
+<path d="M1640 500 L1670 500 L1670 625 L1510 625 L1510 645.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1510 654.5 L1510 660.5" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="344.5"/>
+<path d="M1510 669.5 L1510 768 L1560 768" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="359.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-41" data-signal="MemData" data-logical-d="M1700 780 L1720 780 L1720 540 L1760 540">
+<path d="M1700 780 L1720 780 L1720 540 L1760 540" fill="none" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M1736.5 540 L1741.5 540" fill="none" stroke="#677785" stroke-width="2.5"/>
+</g>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-01" data-signal="PC" d="M205 478 L275 478" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-02" data-signal="PC" d="M205 478 L240 478 L240 177 L280 177" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-04" data-signal="PC4" d="M420 177 L444 177 L444 115 L225 115 L225 172 L215 172" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-06" data-signal="NextPC" d="M55 194 L30 194 L30 478 L75 478" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-07" data-signal="PCSrc" data-logical-d="M730 177 L705 177 L705 248 L477 248 L477 272 L135 272 L135 260">
+<path d="M730 177 L705 177 L705 248 L477 248 L477 272 L244.5 272" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M235.5 272 L135 272 L135 260" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="589.5"/>
+</g>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-08" data-signal="Instr" d="M450 478 L510 478" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-10" data-signal="rs1 [19:15]" d="M695 472 L820 472" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-11" data-signal="rs2 [24:20]" d="M695 515 L820 515" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-12" data-signal="rd [11:7]" d="M695 558 L820 558" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-13" data-signal="opcode [6:0]" d="M550 395 L550 355" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-14" data-signal="funct3 [14:12]" d="M595 395 L595 355" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-15" data-signal="funct7 [31:25]" d="M640 395 L640 355" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-17" data-signal="RegWrite" data-logical-d="M910 355 L910 425">
+<path d="M910 355 L910 356.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M910 365.5 L910 425" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="10.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-18" data-signal="ALUSrc" data-logical-d="M965 312 L986 312 L986 367 L1076 367 L1076 680 L1315 680 L1315 630">
+<path d="M965 312 L986 312 L986 318.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M986 327.5 L986 329.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="36.5"/>
+<path d="M986 338.5 L986 367 L1076 367 L1076 391.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="47.5"/>
+<path d="M1076 400.5 L1076 480.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="199.5"/>
+<path d="M1076 489.5 L1076 545.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="288.5"/>
+<path d="M1076 554.5 L1076 645.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="353.5"/>
+<path d="M1076 654.5 L1076 660.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="453.5"/>
+<path d="M1076 669.5 L1076 680 L1315 680 L1315 669.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="468.5"/>
+<path d="M1315 660.5 L1315 654.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="737.5"/>
+<path d="M1315 645.5 L1315 630" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="752.5"/>
+<path d="M972.5 312 L977.5 312" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M997.5 367 L1002.5 367" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1052.5 367 L1057.5 367" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1011.5 367 L1016.5 367" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1097.5 680 L1102.5 680" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1142.5 680 L1147.5 680" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1187.5 680 L1192.5 680" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-19" data-signal="MemRead" data-logical-d="M965 323 L1000 323 L1000 379 L1064 379 L1064 665 L1580 665 L1580 730">
+<path d="M965 323 L1000 323 L1000 329.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M1000 338.5 L1000 362.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="50.5"/>
+<path d="M1000 371.5 L1000 379 L1064 379 L1064 391.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="83.5"/>
+<path d="M1064 400.5 L1064 480.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="176.5"/>
+<path d="M1064 489.5 L1064 545.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="265.5"/>
+<path d="M1064 554.5 L1064 645.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="330.5"/>
+<path d="M1064 654.5 L1064 665 L1580 665 L1580 730" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="430.5"/>
+<path d="M972.5 323 L977.5 323" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M983.5 323 L988.5 323" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1052.5 379 L1057.5 379" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1011.5 379 L1016.5 379" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1097.5 665 L1102.5 665" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1142.5 665 L1147.5 665" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1187.5 665 L1192.5 665" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1507.5 665 L1512.5 665" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1073.5 665 L1078.5 665" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1312.5 665 L1317.5 665" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-20" data-signal="MemWrite" data-logical-d="M965 334 L1014 334 L1014 390 L1052 390 L1052 650 L1635 650 L1635 730">
+<path d="M965 334 L1014 334 L1014 362.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M1014 371.5 L1014 374.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="86.5"/>
+<path d="M1014 383.5 L1014 390 L1052 390 L1052 480.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="98.5"/>
+<path d="M1052 489.5 L1052 545.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="242.5"/>
+<path d="M1052 554.5 L1052 650 L1635 650 L1635 730" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="307.5"/>
+<path d="M997.5 334 L1002.5 334" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M972.5 334 L977.5 334" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M983.5 334 L988.5 334" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1097.5 650 L1102.5 650" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1142.5 650 L1147.5 650" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1187.5 650 L1192.5 650" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1507.5 650 L1512.5 650" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1073.5 650 L1078.5 650" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1312.5 650 L1317.5 650" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1061.5 650 L1066.5 650" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-21" data-signal="ResultSrc" data-logical-d="M965 301 L1370 301 L1370 264 L1790 264 L1790 440">
+<path d="M965 301 L1370 301 L1370 292.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M1370 283.5 L1370 264 L1790 264 L1790 440" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="422.5"/>
+<path d="M1097.5 301 L1102.5 301" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1052.5 301 L1057.5 301" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M972.5 301 L977.5 301" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1736.5 264 L1741.5 264" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+</g>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-22" data-signal="Branch" d="M780 255 L780 245" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-23" data-signal="Jump" d="M835 255 L835 245" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-24" data-signal="ALUOp" data-logical-d="M965 288 L1455 288">
+<path d="M965 288 L1455 288" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M1097.5 288 L1102.5 288" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1052.5 288 L1057.5 288" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M972.5 288 L977.5 288" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1367.5 288 L1372.5 288" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-25" data-signal="ImmSrc" data-logical-d="M490 320 L462 320 L462 767 L530 767">
+<path d="M490 320 L462 320 L462 473.5" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M462 482.5 L462 767 L530 767" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4" stroke-dashoffset="190.5"/>
+</g>
+<g id="MIN_SINGLE_CYCLE_DATAPATH-26" data-signal="TargetBase" data-logical-d="M965 274 L1270 274 L1270 245">
+<path d="M965 274 L1270 274 L1270 245" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M1097.5 274 L1102.5 274" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M1052.5 274 L1057.5 274" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+<path d="M972.5 274 L977.5 274" fill="none" stroke="#6b3a92" stroke-width="2.5"/>
+</g>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-27" data-signal="ALUControl" d="M1555 380 L1555 445" fill="none" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-28" data-signal="A" d="M1040 485 L1470 485" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-31" data-signal="B" d="M1040 550 L1260 550" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-34" data-signal="ALUB" d="M1370 560 L1470 560" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-40" data-signal="ALUResult" d="M1640 500 L1760 500" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<path id="MIN_SINGLE_CYCLE_DATAPATH-42" data-signal="WBData" d="M1875 530 L1892 530 L1892 885 L795 885 L795 595 L820 595" fill="none" stroke="#08746d" stroke-width="2.5"/>
+<circle data-junction="PC" cx="240" cy="478" r="4" fill="#08746d"/>
+<circle data-junction="PC" cx="262" cy="177" r="4" fill="#08746d"/>
+<circle data-junction="PC4" cx="444" cy="115" r="4" fill="#08746d"/>
+<circle data-junction="Instr" cx="479" cy="478" r="4" fill="#08746d"/>
+<circle data-junction="funct3 [14:12]" cx="595" cy="380" r="4" fill="#08746d"/>
+<circle data-junction="A" cx="1100" cy="485" r="4" fill="#08746d"/>
+<circle data-junction="B" cx="1145" cy="550" r="4" fill="#08746d"/>
+<circle data-junction="B" cx="1145" cy="706" r="4" fill="#677785"/>
+<circle data-junction="Imm" cx="1220" cy="590" r="4" fill="#677785"/>
+<circle data-junction="ALUResult" cx="1670" cy="500" r="4" fill="#08746d"/>
+<rect x="75" y="440" width="130" height="105" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="140.0" y="470" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">PC register</text>
+<text x="140.0" y="492" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">↑ clock edge</text>
+<rect x="275" y="425" width="175" height="130" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="362.5" y="455" font-family="Segoe UI" font-size="17" font-weight="700" fill="#14283e" text-anchor="middle">Instruction Memory</text>
+<text x="362.5" y="477" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">PC → 32-bit word</text>
+<rect x="510" y="395" width="185" height="230" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="602.5" y="425" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Instruction fields</text>
+<text x="602.5" y="447" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">R-type</text>
+<text x="602.5" y="469" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">register indices: 5 bits</text>
+<rect x="820" y="425" width="220" height="220" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="930.0" y="455" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Register File</text>
+<text x="930.0" y="477" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">2 read ports</text>
+<text x="930.0" y="499" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">↑ clock edge: write rd</text>
+<text x="930.0" y="521" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">x0 reads 0; drops writes</text>
+<rect x="1260" y="520" width="110" height="110" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="1315.0" y="550" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">ALUSrc</text>
+<text x="1315.0" y="572" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">MUX 0: B</text>
+<text x="1315.0" y="594" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">1: Imm</text>
+<rect x="1470" y="445" width="170" height="155" rx="7" fill="#f8f3fd" stroke="#6b3a92" stroke-width="2" stroke-dasharray="10 4"/>
+<text x="1555.0" y="475" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">ALU</text>
+<text x="1555.0" y="497" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">MIN extension</text>
+<text x="1555.0" y="519" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">See Figure 2</text>
+<rect x="1760" y="440" width="115" height="180" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="1817.5" y="470" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">WB MUX</text>
+<text x="1817.5" y="492" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">00: ALU</text>
+<text x="1817.5" y="514" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">01: Mem</text>
+<text x="1817.5" y="536" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">10: PC+4</text>
+<rect x="1560" y="730" width="140" height="110" rx="7" fill="#f2f5f8" stroke="#718399" stroke-width="2"/>
+<text x="1630.0" y="760" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Data Memory</text>
+<text x="1630.0" y="782" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">R/W enables = 0</text>
+<rect x="530" y="690" width="175" height="105" rx="7" fill="#f2f5f8" stroke="#718399" stroke-width="2"/>
+<text x="617.5" y="720" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Immediate Gen.</text>
+<text x="617.5" y="742" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">NONE → 0</text>
+<rect x="1230" y="735" width="210" height="100" rx="7" fill="#f2f5f8" stroke="#718399" stroke-width="2"/>
+<text x="1335.0" y="765" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Branch condition</text>
+<text x="1335.0" y="787" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">A, B, funct3 → Taken</text>
+<rect x="1160" y="135" width="265" height="110" rx="7" fill="#f2f5f8" stroke="#718399" stroke-width="2"/>
+<text x="1292.5" y="165" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Target generation</text>
+<text x="1292.5" y="187" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">PC+Imm or</text>
+<text x="1292.5" y="209" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">(A+Imm) &amp; ~1 for JALR</text>
+<rect x="730" y="140" width="250" height="105" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="855.0" y="170" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">PC control</text>
+<text x="855.0" y="192" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">Jump OR (Branch AND Taken)</text>
+<rect x="55" y="140" width="160" height="120" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="135.0" y="170" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Next-PC MUX</text>
+<text x="135.0" y="192" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">0: PC+4</text>
+<text x="135.0" y="214" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">1: Target</text>
+<rect x="280" y="145" width="140" height="75" rx="7" fill="#f8fafc" stroke="#718399" stroke-width="2"/>
+<text x="350.0" y="175" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">PC+4 adder</text>
+<rect x="490" y="255" width="475" height="100" rx="7" fill="#f8f3fd" stroke="#6b3a92" stroke-width="2" stroke-dasharray="10 4"/>
+<text x="727.5" y="285" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">Main Control</text>
+<text x="727.5" y="307" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">opcode=0001011  ·  funct3=000  ·  funct7=0000000</text>
+<rect x="1455" y="285" width="210" height="95" rx="7" fill="#f8f3fd" stroke="#6b3a92" stroke-width="2" stroke-dasharray="10 4"/>
+<text x="1560.0" y="315" font-family="Segoe UI" font-size="19" font-weight="700" fill="#14283e" text-anchor="middle">ALU Control</text>
+<text x="1560.0" y="337" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="middle">CUSTOM_MIN → MIN</text>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-01-arrow" points="275,478 265,474 265,482" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-02-arrow" points="280,177 270,173 270,181" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-03-arrow" points="1160,157 1150,153 1150,161" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-04-arrow" points="215,172 225,176 225,168" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-05-arrow" points="1760,580 1750,576 1750,584" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-06-arrow" points="75,478 65,474 65,482" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-07-arrow" points="135,260 131,270 139,270" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-08-arrow" points="510,478 500,474 500,482" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-09-arrow" points="530,723 520,719 520,727" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-10-arrow" points="820,472 810,468 810,476" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-11-arrow" points="820,515 810,511 810,519" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-12-arrow" points="820,558 810,554 810,562" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-13-arrow" points="550,355 546,365 554,365" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-14-arrow" points="595,355 591,365 599,365" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-15-arrow" points="640,355 636,365 644,365" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-16-arrow" points="1230,811 1220,807 1220,815" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-17-arrow" points="910,425 914,415 906,415" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-18-arrow" points="1315,630 1311,640 1319,640" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-19-arrow" points="1580,730 1584,720 1576,720" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-20-arrow" points="1635,730 1639,720 1631,720" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-21-arrow" points="1790,440 1794,430 1786,430" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-22-arrow" points="780,245 776,255 784,255" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-23-arrow" points="835,245 831,255 839,255" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-24-arrow" points="1455,288 1445,284 1445,292" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-25-arrow" points="530,767 520,763 520,771" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-26-arrow" points="1270,245 1266,255 1274,255" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-27-arrow" points="1555,445 1559,435 1551,435" fill="#6b3a92"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-28-arrow" points="1470,485 1460,481 1460,489" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-29-arrow" points="1230,764 1220,760 1220,768" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-30-arrow" points="1160,195 1150,191 1150,199" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-31-arrow" points="1260,550 1250,546 1250,554" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-32-arrow" points="1230,789 1220,785 1220,793" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-33-arrow" points="1560,803 1550,799 1550,807" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-34-arrow" points="1470,560 1460,556 1460,564" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-35-arrow" points="1260,590 1250,586 1250,594" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-36-arrow" points="1160,218 1150,214 1150,222" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-37-arrow" points="890,245 886,255 894,255" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-38-arrow" points="215,213 225,217 225,209" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-39-arrow" points="1560,768 1550,764 1550,772" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-40-arrow" points="1760,500 1750,496 1750,504" fill="#08746d"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-41-arrow" points="1760,540 1750,536 1750,544" fill="#677785"/>
+<polygon id="MIN_SINGLE_CYCLE_DATAPATH-42-arrow" points="820,595 810,591 810,599" fill="#08746d"/>
+<text x="210" y="468" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">PC ·32</text>
+<text x="289" y="107" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">PC+4 ·32</text>
+<text x="1100" y="108" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">PC+4 → WB ·32</text>
+<text x="870" y="88" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Target ·32</text>
+<text x="87" y="427" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">NextPC ·32</text>
+<text x="337" y="263" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">PCSrc=0</text>
+<text x="455" y="453" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Instr ·32</text>
+<text x="700" y="460" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">rs1 [19:15]</text>
+<text x="700" y="503" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">rs2 [24:20]</text>
+<text x="700" y="547" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">rd [11:7]</text>
+<text x="527" y="370" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">opcode</text>
+<text x="569" y="392" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">f3</text>
+<text x="643" y="373" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">f7</text>
+<text x="915" y="415" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">RegWrite=1</text>
+<text x="1229" y="319" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUOp=CUSTOM_MIN</text>
+<text x="1570" y="416" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUControl=MIN</text>
+<text x="1630" y="253" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ResultSrc=00</text>
+<text x="751" y="236" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Branch=0</text>
+<text x="826" y="236" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Jump=0</text>
+<text x="895" y="236" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Taken</text>
+<text x="1280" y="259" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">TargetBase=PC</text>
+<text x="350" y="314" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ImmSrc=NONE</text>
+<text x="1323" y="644" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUSrc=0</text>
+<text x="1330" y="681" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">MemRead=0</text>
+<text x="1410" y="644" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">MemWrite=0</text>
+<text x="1230" y="474" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">A ·32</text>
+<text x="1226" y="540" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">B ·32</text>
+<text x="1384" y="548" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUB ·32</text>
+<text x="1645" y="489" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUResult ·32</text>
+<text x="1536" y="911" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">WBData ·32</text>
+<text x="798" y="583" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">WD</text>
+<text x="1712" y="799" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">MemData ·32</text>
+<text x="1500" y="797" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">B ·32</text>
+<text x="1516" y="760" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Addr</text>
+<text x="931" y="741" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Imm ·32</text>
+<text x="1505" y="615" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">ALUResult → address</text>
+<text x="462" y="139" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">PC → target</text>
+<text x="812" y="801" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">funct3 → branch</text>
+<path d="M35 936h32" stroke="#08746d" stroke-width="2.5"/>
+<text x="76" y="941" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Active MIN data</text>
+<path d="M245 936h32" stroke="#6b3a92" stroke-width="2.5" stroke-dasharray="3 4"/>
+<text x="286" y="941" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Control</text>
+<path d="M405 936h32" stroke="#677785" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="446" y="941" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Inactive data / Taken</text>
+<text x="665" y="941" font-family="Segoe UI" font-size="15" font-weight="400" fill="#14283e" text-anchor="start">Dashed box: extended  |  Gold box: added  |  Dot: junction  |  Gap: unconnected crossing</text>
+</svg>

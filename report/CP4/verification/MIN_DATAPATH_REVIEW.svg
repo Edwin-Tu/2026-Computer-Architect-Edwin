@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1180" viewBox="0 0 1440 1180" role="img">
+<title>MIN single-cycle datapath · internal architecture review</title>
+<desc>Connected schematic using repeated named nets. Input arrows point inward; output arrows point outward. Each name has one driver.</desc>
+<rect width="1440" height="1180" fill="#f3f6f9"/>
+<text x="26" y="40" fill="#14283e" font-family="Segoe UI" font-size="29" font-weight="700" text-anchor="start">MIN  /  RV32 single-cycle datapath</text>
+<text x="27" y="67" fill="#14283e" font-family="Segoe UI" font-size="15" font-weight="400" text-anchor="start">Internal architecture review  ·  Historical custom-0 encoding  ·  Named-net schematic</text>
+<path d="M28 92H58" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M57 88L64 92L57 96Z" fill="#007571"/>
+<text x="74" y="97" fill="#14283e" font-family="Segoe UI" font-size="14" font-weight="400" text-anchor="start">Active MIN data</text>
+<path d="M233 92H263" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M262 88L269 92L262 96Z" fill="#7041a0"/>
+<text x="279" y="97" fill="#14283e" font-family="Segoe UI" font-size="14" font-weight="400" text-anchor="start">Control</text>
+<path d="M388 92H418" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M417 88L424 92L417 96Z" fill="#717d89"/>
+<text x="434" y="97" fill="#14283e" font-family="Segoe UI" font-size="14" font-weight="400" text-anchor="start">Unused by MIN</text>
+<text x="594" y="97" fill="#14283e" font-family="Segoe UI" font-size="14" font-weight="400" text-anchor="start">Violet outline = extended   ·   Gold outline = added</text>
+<text x="27" y="122" fill="#14283e" font-family="Segoe UI" font-size="14" font-weight="400" text-anchor="start">Matching names connect to one driver. Left arrows enter; right arrows leave. The dot suffix shows bit width.</text>
+<text x="27" y="150" fill="#4d647c" font-family="Segoe UI" font-size="13" font-weight="700" text-anchor="start">PC UPDATE</text>
+<text x="27" y="310" fill="#4d647c" font-family="Segoe UI" font-size="13" font-weight="700" text-anchor="start">FETCH AND DECODE</text>
+<text x="27" y="590" fill="#4d647c" font-family="Segoe UI" font-size="13" font-weight="700" text-anchor="start">REGISTER OPERANDS AND ALU</text>
+<text x="27" y="790" fill="#4d647c" font-family="Segoe UI" font-size="13" font-weight="700" text-anchor="start">BASE PATHS AND ALU OUTPUT</text>
+<text x="27" y="980" fill="#4d647c" font-family="Segoe UI" font-size="13" font-weight="700" text-anchor="start">MEMORY AND REGISTER WRITEBACK</text>
+<g id="PC"><rect x="26" y="163" width="326" height="83" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="38" y="187" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">PC register</text>
+<text x="38" y="207" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Clock edge · PC ← NextPC</text>
+<path d="M38 216H340" stroke="#cbd6e1"/>
+<path d="M34 227H44" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M43 223L50 227L43 231Z" fill="#007571"/>
+<text x="56" y="231" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">NextPC ·32</text>
+<path d="M327 227H338" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M337 223L344 227L337 231Z" fill="#007571"/>
+<text x="320" y="231" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">PC ·32</text>
+</g>
+<g id="ADD4"><rect x="380" y="163" width="326" height="83" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="392" y="187" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">PC+4 adder</text>
+<text x="392" y="207" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">32-bit wrapping addition</text>
+<path d="M392 216H694" stroke="#cbd6e1"/>
+<path d="M388 227H398" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M397 223L404 227L397 231Z" fill="#007571"/>
+<text x="410" y="231" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">PC ·32</text>
+<path d="M681 227H692" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M691 223L698 227L691 231Z" fill="#007571"/>
+<text x="674" y="231" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">PC4 ·32</text>
+</g>
+<g id="NEXT"><rect x="734" y="163" width="326" height="117" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="746" y="187" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Next-PC MUX</text>
+<text x="746" y="207" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">0: PC4   1: Target</text>
+<path d="M746 216H1048" stroke="#cbd6e1"/>
+<path d="M742 227H752" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M751 223L758 227L751 231Z" fill="#007571"/>
+<text x="764" y="231" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">PC4 ·32</text>
+<path d="M742 244H752" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M751 240L758 244L751 248Z" fill="#717d89"/>
+<text x="764" y="248" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Target ·32</text>
+<path d="M742 261H752" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M751 257L758 261L751 265Z" fill="#7041a0"/>
+<text x="764" y="265" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">PCSrc ·1</text>
+<path d="M1035 227H1046" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M1045 223L1052 227L1045 231Z" fill="#007571"/>
+<text x="1028" y="231" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">NextPC ·32</text>
+</g>
+<g id="PCCTRL"><rect x="1088" y="163" width="326" height="117" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="1100" y="187" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">PC control</text>
+<text x="1100" y="207" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Jump OR (Branch AND Taken)</text>
+<path d="M1100 216H1402" stroke="#cbd6e1"/>
+<path d="M1096 227H1106" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1105 223L1112 227L1105 231Z" fill="#7041a0"/>
+<text x="1118" y="231" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Jump ·1</text>
+<path d="M1096 244H1106" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1105 240L1112 244L1105 248Z" fill="#7041a0"/>
+<text x="1118" y="248" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Branch ·1</text>
+<path d="M1096 261H1106" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M1105 257L1112 261L1105 265Z" fill="#717d89"/>
+<text x="1118" y="265" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Taken ·1</text>
+<path d="M1389 227H1400" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1399 223L1406 227L1399 231Z" fill="#7041a0"/>
+<text x="1382" y="231" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">PCSrc ·1 =0</text>
+</g>
+<g id="IMEM"><rect x="26" y="323" width="326" height="83" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="38" y="347" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Instruction Memory</text>
+<text x="38" y="367" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">32-bit fetch at address PC</text>
+<path d="M38 376H340" stroke="#cbd6e1"/>
+<path d="M34 387H44" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M43 383L50 387L43 391Z" fill="#007571"/>
+<text x="56" y="391" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">PC ·32</text>
+<path d="M327 387H338" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M337 383L344 387L337 391Z" fill="#007571"/>
+<text x="320" y="391" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">Instr ·32</text>
+</g>
+<g id="FIELDS"><rect x="380" y="323" width="326" height="168" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="392" y="347" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Instruction fields</text>
+<text x="392" y="367" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Register indices are 5 bits</text>
+<path d="M392 376H694" stroke="#cbd6e1"/>
+<path d="M388 387H398" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M397 383L404 387L397 391Z" fill="#007571"/>
+<text x="410" y="391" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Instr ·32</text>
+<path d="M681 387H692" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M691 383L698 387L691 391Z" fill="#007571"/>
+<text x="674" y="391" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">rs1 [19:15] ·5</text>
+<path d="M681 404H692" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M691 400L698 404L691 408Z" fill="#007571"/>
+<text x="674" y="408" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">rs2 [24:20] ·5</text>
+<path d="M681 421H692" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M691 417L698 421L691 425Z" fill="#007571"/>
+<text x="674" y="425" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">rd [11:7] ·5</text>
+<path d="M681 438H692" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M691 434L698 438L691 442Z" fill="#007571"/>
+<text x="674" y="442" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">opcode [6:0] ·7</text>
+<path d="M681 455H692" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M691 451L698 455L691 459Z" fill="#007571"/>
+<text x="674" y="459" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">funct3 [14:12] ·3</text>
+<path d="M681 472H692" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M691 468L698 472L691 476Z" fill="#007571"/>
+<text x="674" y="476" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">funct7 [31:25] ·7</text>
+</g>
+<g id="MAIN"><rect x="734" y="323" width="326" height="236" rx="8" fill="#faf6ff" stroke="#7041a0" stroke-width="2"/>
+<text x="746" y="347" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Main Control</text>
+<text x="746" y="367" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">opcode=0x0B · funct3=0 · funct7=0</text>
+<path d="M746 376H1048" stroke="#cbd6e1"/>
+<path d="M742 387H752" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M751 383L758 387L751 391Z" fill="#007571"/>
+<text x="764" y="391" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">opcode [6:0] ·7</text>
+<path d="M742 404H752" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M751 400L758 404L751 408Z" fill="#007571"/>
+<text x="764" y="408" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">funct3 [14:12] ·3</text>
+<path d="M742 421H752" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M751 417L758 421L751 425Z" fill="#007571"/>
+<text x="764" y="425" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">funct7 [31:25] ·7</text>
+<path d="M1035 387H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 383L1052 387L1045 391Z" fill="#7041a0"/>
+<text x="1028" y="391" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">RegWrite ·1 =1</text>
+<path d="M1035 404H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 400L1052 404L1045 408Z" fill="#7041a0"/>
+<text x="1028" y="408" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">ALUSrc ·1 =0</text>
+<path d="M1035 421H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 417L1052 421L1045 425Z" fill="#7041a0"/>
+<text x="1028" y="425" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">MemRead ·1 =0</text>
+<path d="M1035 438H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 434L1052 438L1045 442Z" fill="#7041a0"/>
+<text x="1028" y="442" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">MemWrite ·1 =0</text>
+<path d="M1035 455H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 451L1052 455L1045 459Z" fill="#7041a0"/>
+<text x="1028" y="459" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">ResultSrc ·2 =00</text>
+<path d="M1035 472H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 468L1052 472L1045 476Z" fill="#7041a0"/>
+<text x="1028" y="476" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">Branch ·1 =0</text>
+<path d="M1035 489H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 485L1052 489L1045 493Z" fill="#7041a0"/>
+<text x="1028" y="493" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">Jump ·1 =0</text>
+<path d="M1035 506H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 502L1052 506L1045 510Z" fill="#7041a0"/>
+<text x="1028" y="510" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">ALUOp =CUSTOM_MIN</text>
+<path d="M1035 523H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 519L1052 523L1045 527Z" fill="#7041a0"/>
+<text x="1028" y="527" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">ImmSrc =NONE</text>
+<path d="M1035 540H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 536L1052 540L1045 544Z" fill="#7041a0"/>
+<text x="1028" y="544" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">TargetBase =PC</text>
+</g>
+<g id="ALUCTL"><rect x="1088" y="323" width="326" height="83" rx="8" fill="#faf6ff" stroke="#7041a0" stroke-width="2"/>
+<text x="1100" y="347" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">ALU Control</text>
+<text x="1100" y="367" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">CUSTOM_MIN → MIN</text>
+<path d="M1100 376H1402" stroke="#cbd6e1"/>
+<path d="M1096 387H1106" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1105 383L1112 387L1105 391Z" fill="#7041a0"/>
+<text x="1118" y="391" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ALUOp</text>
+<path d="M1389 387H1400" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1399 383L1406 387L1399 391Z" fill="#7041a0"/>
+<text x="1382" y="391" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">ALUControl =MIN</text>
+</g>
+<g id="RF"><rect x="26" y="603" width="326" height="151" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="38" y="627" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Register File</text>
+<text x="38" y="647" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">2 read ports · x0 reads 0; drops writes</text>
+<path d="M38 656H340" stroke="#cbd6e1"/>
+<path d="M34 667H44" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M43 663L50 667L43 671Z" fill="#007571"/>
+<text x="56" y="671" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">rs1 [19:15] ·5</text>
+<path d="M34 684H44" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M43 680L50 684L43 688Z" fill="#007571"/>
+<text x="56" y="688" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">rs2 [24:20] ·5</text>
+<path d="M34 701H44" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M43 697L50 701L43 705Z" fill="#007571"/>
+<text x="56" y="705" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">rd [11:7] ·5</text>
+<path d="M34 718H44" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M43 714L50 718L43 722Z" fill="#007571"/>
+<text x="56" y="722" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">WBData ·32</text>
+<path d="M34 735H44" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M43 731L50 735L43 739Z" fill="#7041a0"/>
+<text x="56" y="739" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">RegWrite ·1</text>
+<path d="M327 667H338" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M337 663L344 667L337 671Z" fill="#007571"/>
+<text x="320" y="671" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">A ·32</text>
+<path d="M327 684H338" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M337 680L344 684L337 688Z" fill="#007571"/>
+<text x="320" y="688" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">B ·32</text>
+</g>
+<g id="SRC"><rect x="380" y="603" width="326" height="117" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="392" y="627" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">ALUSrc MUX</text>
+<text x="392" y="647" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">0: B   1: Imm</text>
+<path d="M392 656H694" stroke="#cbd6e1"/>
+<path d="M388 667H398" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M397 663L404 667L397 671Z" fill="#007571"/>
+<text x="410" y="671" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">B ·32</text>
+<path d="M388 684H398" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M397 680L404 684L397 688Z" fill="#717d89"/>
+<text x="410" y="688" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Imm ·32</text>
+<path d="M388 701H398" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M397 697L404 701L397 705Z" fill="#7041a0"/>
+<text x="410" y="705" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ALUSrc ·1</text>
+<path d="M681 667H692" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M691 663L698 667L691 671Z" fill="#007571"/>
+<text x="674" y="671" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">ALUB ·32</text>
+</g>
+<g id="LT"><rect x="734" y="603" width="326" height="100" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="746" y="627" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Signed SLT condition</text>
+<text x="746" y="647" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Shared comparator inside ALU</text>
+<path d="M746 656H1048" stroke="#cbd6e1"/>
+<path d="M742 667H752" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M751 663L758 667L751 671Z" fill="#007571"/>
+<text x="764" y="671" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">A ·32</text>
+<path d="M742 684H752" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M751 680L758 684L751 688Z" fill="#007571"/>
+<text x="764" y="688" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ALUB ·32</text>
+<path d="M1035 667H1046" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1045 663L1052 667L1045 671Z" fill="#7041a0"/>
+<text x="1028" y="671" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">LT ·1</text>
+</g>
+<g id="MINSEL"><rect x="1088" y="603" width="326" height="117" rx="8" fill="#fff8e9" stroke="#a96608" stroke-width="2"/>
+<text x="1100" y="627" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">MIN operand MUX</text>
+<text x="1100" y="647" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">LT=1: A   LT=0: ALUB</text>
+<path d="M1100 656H1402" stroke="#cbd6e1"/>
+<path d="M1096 667H1106" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M1105 663L1112 667L1105 671Z" fill="#007571"/>
+<text x="1118" y="671" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">A ·32</text>
+<path d="M1096 684H1106" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M1105 680L1112 684L1105 688Z" fill="#007571"/>
+<text x="1118" y="688" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ALUB ·32</text>
+<path d="M1096 701H1106" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1105 697L1112 701L1105 705Z" fill="#7041a0"/>
+<text x="1118" y="705" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">LT ·1</text>
+<path d="M1389 667H1400" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M1399 663L1406 667L1399 671Z" fill="#007571"/>
+<text x="1382" y="671" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">MinValue ·32</text>
+</g>
+<g id="IMM"><rect x="26" y="803" width="326" height="100" rx="8" fill="#eaf0f5" stroke="#a1adba" stroke-width="2"/>
+<text x="38" y="827" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Immediate Generator</text>
+<text x="38" y="847" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">NONE → 0; operand unused</text>
+<path d="M38 856H340" stroke="#cbd6e1"/>
+<path d="M34 867H44" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M43 863L50 867L43 871Z" fill="#717d89"/>
+<text x="56" y="871" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Instr ·32</text>
+<path d="M34 884H44" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M43 880L50 884L43 888Z" fill="#7041a0"/>
+<text x="56" y="888" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ImmSrc</text>
+<path d="M327 867H338" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M337 863L344 867L337 871Z" fill="#717d89"/>
+<text x="320" y="871" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">Imm ·32</text>
+</g>
+<g id="BR"><rect x="380" y="803" width="326" height="117" rx="8" fill="#eaf0f5" stroke="#a1adba" stroke-width="2"/>
+<text x="392" y="827" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Branch condition</text>
+<text x="392" y="847" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Taken masked for MIN</text>
+<path d="M392 856H694" stroke="#cbd6e1"/>
+<path d="M388 867H398" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M397 863L404 867L397 871Z" fill="#717d89"/>
+<text x="410" y="871" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">A ·32</text>
+<path d="M388 884H398" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M397 880L404 884L397 888Z" fill="#717d89"/>
+<text x="410" y="888" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">B ·32</text>
+<path d="M388 901H398" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M397 897L404 901L397 905Z" fill="#717d89"/>
+<text x="410" y="905" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">funct3 [14:12] ·3</text>
+<path d="M681 867H692" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M691 863L698 867L691 871Z" fill="#717d89"/>
+<text x="674" y="871" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">Taken ·1</text>
+</g>
+<g id="TARGET"><rect x="734" y="803" width="326" height="134" rx="8" fill="#eaf0f5" stroke="#a1adba" stroke-width="2"/>
+<text x="746" y="827" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">PC / JALR target</text>
+<text x="746" y="847" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">PC+Imm or (A+Imm) &amp; ~1</text>
+<path d="M746 856H1048" stroke="#cbd6e1"/>
+<path d="M742 867H752" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M751 863L758 867L751 871Z" fill="#717d89"/>
+<text x="764" y="871" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">PC ·32</text>
+<path d="M742 884H752" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M751 880L758 884L751 888Z" fill="#717d89"/>
+<text x="764" y="888" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">A ·32</text>
+<path d="M742 901H752" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M751 897L758 901L751 905Z" fill="#717d89"/>
+<text x="764" y="905" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Imm ·32</text>
+<path d="M742 918H752" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M751 914L758 918L751 922Z" fill="#7041a0"/>
+<text x="764" y="922" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">TargetBase</text>
+<path d="M1035 867H1046" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M1045 863L1052 867L1045 871Z" fill="#717d89"/>
+<text x="1028" y="871" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">Target ·32</text>
+</g>
+<g id="ALUOUT"><rect x="1088" y="803" width="326" height="151" rx="8" fill="#faf6ff" stroke="#7041a0" stroke-width="2"/>
+<text x="1100" y="827" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">ALU result selector</text>
+<text x="1100" y="847" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">MIN → MinValue · SLT → zext(LT)</text>
+<path d="M1100 856H1402" stroke="#cbd6e1"/>
+<path d="M1096 867H1106" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M1105 863L1112 867L1105 871Z" fill="#717d89"/>
+<text x="1118" y="871" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">A ·32</text>
+<path d="M1096 884H1106" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M1105 880L1112 884L1105 888Z" fill="#717d89"/>
+<text x="1118" y="888" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ALUB ·32</text>
+<path d="M1096 901H1106" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M1105 897L1112 901L1105 905Z" fill="#717d89"/>
+<text x="1118" y="905" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">LT ·1</text>
+<path d="M1096 918H1106" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M1105 914L1112 918L1105 922Z" fill="#007571"/>
+<text x="1118" y="922" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">MinValue ·32</text>
+<path d="M1096 935H1106" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1105 931L1112 935L1105 939Z" fill="#7041a0"/>
+<text x="1118" y="939" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ALUControl</text>
+<path d="M1389 867H1400" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M1399 863L1406 867L1399 871Z" fill="#007571"/>
+<text x="1382" y="871" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">ALUResult ·32</text>
+</g>
+<g id="DMEM"><rect x="380" y="993" width="326" height="134" rx="8" fill="#eaf0f5" stroke="#a1adba" stroke-width="2"/>
+<text x="392" y="1017" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Data Memory</text>
+<text x="392" y="1037" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">Read and write enables both 0</text>
+<path d="M392 1046H694" stroke="#cbd6e1"/>
+<path d="M388 1057H398" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M397 1053L404 1057L397 1061Z" fill="#717d89"/>
+<text x="410" y="1061" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ALUResult ·32</text>
+<path d="M388 1074H398" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M397 1070L404 1074L397 1078Z" fill="#717d89"/>
+<text x="410" y="1078" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">B ·32</text>
+<path d="M388 1091H398" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M397 1087L404 1091L397 1095Z" fill="#7041a0"/>
+<text x="410" y="1095" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">MemRead ·1</text>
+<path d="M388 1108H398" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M397 1104L404 1108L397 1112Z" fill="#7041a0"/>
+<text x="410" y="1112" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">MemWrite ·1</text>
+<path d="M681 1057H692" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M691 1053L698 1057L691 1061Z" fill="#717d89"/>
+<text x="674" y="1061" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">MemData ·32</text>
+</g>
+<g id="WB"><rect x="1088" y="993" width="326" height="134" rx="8" fill="#fff" stroke="#8b9eb1" stroke-width="2"/>
+<text x="1100" y="1017" fill="#14283e" font-family="Segoe UI" font-size="18" font-weight="700" text-anchor="start">Writeback MUX</text>
+<text x="1100" y="1037" fill="#14283e" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">00: ALUResult   01: MemData   10: PC4</text>
+<path d="M1100 1046H1402" stroke="#cbd6e1"/>
+<path d="M1096 1057H1106" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M1105 1053L1112 1057L1105 1061Z" fill="#007571"/>
+<text x="1118" y="1061" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ALUResult ·32</text>
+<path d="M1096 1074H1106" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M1105 1070L1112 1074L1105 1078Z" fill="#717d89"/>
+<text x="1118" y="1078" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">MemData ·32</text>
+<path d="M1096 1091H1106" stroke="#717d89" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<path d="M1105 1087L1112 1091L1105 1095Z" fill="#717d89"/>
+<text x="1118" y="1095" fill="#717d89" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">PC4 ·32</text>
+<path d="M1096 1108H1106" stroke="#7041a0" stroke-width="2" fill="none"/>
+<path d="M1105 1104L1112 1108L1105 1112Z" fill="#7041a0"/>
+<text x="1118" y="1112" fill="#7041a0" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="start">ResultSrc ·2</text>
+<path d="M1389 1057H1400" stroke="#007571" stroke-width="2" fill="none"/>
+<path d="M1399 1053L1406 1057L1399 1061Z" fill="#007571"/>
+<text x="1382" y="1061" fill="#007571" font-family="Segoe UI" font-size="13" font-weight="400" text-anchor="end">WBData ·32</text>
+</g>
+</svg>

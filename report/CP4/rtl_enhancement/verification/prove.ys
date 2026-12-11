@@ -1,0 +1,5 @@
+read_verilog -sv "@ROOT@/rtl/cp4_min_execute.sv" "@ROOT@/verification/cp4_execute_miter.sv"
+prep -top cp4_execute_miter -flatten
+check -assert
+sat -verify -prove correct 1 -show-inputs -show-outputs
+
