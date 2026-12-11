@@ -1,0 +1,231 @@
+{
+  "observed_unique_inputs": 176635,
+  "corpus_transactions": 176635,
+  "corpus_simulator_executions": 353270,
+  "suites": {
+    "decoder": {
+      "cases": 131072,
+      "passed": 131072,
+      "mismatches": 0,
+      "simulator_disagreements": 0,
+      "operation_counts": {
+        "UNSUPPORTED": 131069,
+        "MIN": 1,
+        "ADD": 1,
+        "SLT": 1
+      }
+    },
+    "register": {
+      "cases": 32768,
+      "passed": 32768,
+      "mismatches": 0,
+      "simulator_disagreements": 0,
+      "operation_counts": {
+        "MIN": 32768
+      },
+      "overlap_counts": {
+        "rd_x0": 1024,
+        "rs1_x0": 1024,
+        "rs2_x0": 1024,
+        "rd_eq_rs1": 1024,
+        "rd_eq_rs2": 1024,
+        "rs1_eq_rs2": 1024,
+        "all_equal": 32
+      }
+    },
+    "boundary": {
+      "cases": 507,
+      "passed": 507,
+      "mismatches": 0,
+      "simulator_disagreements": 0,
+      "operation_counts": {
+        "MIN": 169,
+        "ADD": 169,
+        "SLT": 169
+      }
+    },
+    "random": {
+      "cases": 12288,
+      "passed": 12288,
+      "mismatches": 0,
+      "simulator_disagreements": 0,
+      "operation_counts": {
+        "MIN": 3072,
+        "ADD": 3072,
+        "SLT": 3072,
+        "UNSUPPORTED": 3072
+      }
+    }
+  },
+  "packed_comparisons": 353270,
+  "field_values_compared": 6358860,
+  "simulator_cross_comparisons": 176635,
+  "seeds": [
+    1114405029,
+    324508639,
+    3226411046
+  ],
+  "random_coverage": {
+    "MIN": {
+      "total": 3072,
+      "uniform": 615,
+      "invalid": 615,
+      "x0_dest": 374,
+      "mixed_sign_operands": 1834,
+      "pc_wrap": 237,
+      "valid": 2457,
+      "nonzero_dest": 2698,
+      "write_enabled": 2159,
+      "boundary": 615,
+      "equal_operands": 660,
+      "equal": 615,
+      "mixed_sign": 615,
+      "mixed_sign_swapped": 612
+    },
+    "ADD": {
+      "total": 3072,
+      "uniform": 615,
+      "invalid": 615,
+      "x0_dest": 368,
+      "pc_wrap": 237,
+      "valid": 2457,
+      "nonzero_dest": 2704,
+      "write_enabled": 2162,
+      "mixed_sign_operands": 1843,
+      "boundary": 615,
+      "equal": 615,
+      "equal_operands": 665,
+      "mixed_sign": 615,
+      "mixed_sign_swapped": 612
+    },
+    "SLT": {
+      "total": 3072,
+      "uniform": 615,
+      "invalid": 615,
+      "x0_dest": 385,
+      "mixed_sign_operands": 1811,
+      "pc_wrap": 237,
+      "valid": 2457,
+      "nonzero_dest": 2687,
+      "write_enabled": 2143,
+      "boundary": 615,
+      "equal": 615,
+      "equal_operands": 669,
+      "mixed_sign": 615,
+      "mixed_sign_swapped": 612
+    },
+    "UNSUPPORTED": {
+      "total": 3072,
+      "uniform": 615,
+      "invalid": 615,
+      "x0_dest": 360,
+      "pc_wrap": 237,
+      "valid": 2457,
+      "nonzero_dest": 2712,
+      "mixed_sign_operands": 1824,
+      "boundary": 615,
+      "equal": 615,
+      "equal_operands": 664,
+      "mixed_sign": 615,
+      "mixed_sign_swapped": 612
+    }
+  },
+  "formal": {
+    "proof": true,
+    "input_bits": 129,
+    "witnesses": [
+      "MIN",
+      "ADD",
+      "SLT",
+      "official_min",
+      "invalid_slot",
+      "x0"
+    ]
+  },
+  "waveform": {
+    "matched_replays": 2,
+    "cases_per_replay": 11,
+    "canonical_sha256": "7bd4b18ca8c218578cf9aaab763b10db0b750f7305443f26b16c70a4bff8ae22",
+    "signals": [
+      "instr",
+      "valid",
+      "operand_a",
+      "operand_b",
+      "signed_lt",
+      "min_value",
+      "wb_data",
+      "alu_control",
+      "rd",
+      "reg_write",
+      "wb_enable",
+      "pc",
+      "pc_plus4"
+    ]
+  },
+  "four_state": 7,
+  "mutations": {
+    "M1_min_mux": {
+      "first_transaction": 1,
+      "case": "unequal_min_select_a",
+      "compile_exit": 0,
+      "simulation_exit": 0,
+      "verification_exit": 1,
+      "different_fields": [
+        "wb_data"
+      ]
+    },
+    "M2_unsigned": {
+      "first_transaction": 2,
+      "case": "mixed_negative_lt_unsigned_counterexample",
+      "compile_exit": 0,
+      "simulation_exit": 0,
+      "verification_exit": 1,
+      "different_fields": [
+        "wb_data",
+        "signed_lt"
+      ]
+    },
+    "M3_decode": {
+      "first_transaction": 1,
+      "case": "unequal_min_select_a",
+      "compile_exit": 0,
+      "simulation_exit": 0,
+      "verification_exit": 1,
+      "different_fields": [
+        "wb_enable",
+        "wb_data",
+        "reg_write",
+        "alu_control",
+        "alu_op",
+        "supported"
+      ]
+    },
+    "M4_x0": {
+      "first_transaction": 4,
+      "case": "rd_zero_never_commits",
+      "compile_exit": 0,
+      "simulation_exit": 0,
+      "verification_exit": 1,
+      "different_fields": [
+        "wb_enable"
+      ]
+    },
+    "M5_valid": {
+      "first_transaction": 5,
+      "case": "invalid_slot_never_commits",
+      "compile_exit": 0,
+      "simulation_exit": 0,
+      "verification_exit": 1,
+      "different_fields": [
+        "wb_enable"
+      ]
+    }
+  },
+  "toolchain": {
+    "iverilog": "14.0 devel (s20260301-541-gb25510638-dirty)",
+    "verilator": "5.053 devel (v5.052-352-gc265bd444)",
+    "yosys": "0.69+274 (7513f8df8)",
+    "native_cxx": "MinGW GCC 14.2.0"
+  },
+  "note": "Source-built run, same deterministic corpus on both simulators. Counts exclude mutation and waveform reruns."
+}

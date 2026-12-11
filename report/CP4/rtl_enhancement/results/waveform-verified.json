@@ -1,0 +1,229 @@
+{
+  "timescale": "1ps",
+  "samples": [
+    {
+      "case": "positive_min",
+      "time_ps": 0,
+      "signals": {
+        "instr": 11863307,
+        "valid": 1,
+        "operand_a": 3,
+        "operand_b": 9,
+        "signed_lt": 1,
+        "min_value": 3,
+        "wb_data": 3,
+        "alu_control": 3,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 1,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "negative_min",
+      "time_ps": 1000,
+      "signals": {
+        "instr": 11863307,
+        "valid": 1,
+        "operand_a": 4294967289,
+        "operand_b": 4294967284,
+        "signed_lt": 0,
+        "min_value": 4294967284,
+        "wb_data": 4294967284,
+        "alu_control": 3,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 1,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "mixed_min",
+      "time_ps": 2000,
+      "signals": {
+        "instr": 11863307,
+        "valid": 1,
+        "operand_a": 3,
+        "operand_b": 4294967294,
+        "signed_lt": 0,
+        "min_value": 4294967294,
+        "wb_data": 4294967294,
+        "alu_control": 3,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 1,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "equal_min",
+      "time_ps": 3000,
+      "signals": {
+        "instr": 11863307,
+        "valid": 1,
+        "operand_a": 5,
+        "operand_b": 5,
+        "signed_lt": 0,
+        "min_value": 5,
+        "wb_data": 5,
+        "alu_control": 3,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 1,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "int_min",
+      "time_ps": 4000,
+      "signals": {
+        "instr": 11863307,
+        "valid": 1,
+        "operand_a": 2147483648,
+        "operand_b": 2147483647,
+        "signed_lt": 1,
+        "min_value": 2147483648,
+        "wb_data": 2147483648,
+        "alu_control": 3,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 1,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "slt",
+      "time_ps": 5000,
+      "signals": {
+        "instr": 11871539,
+        "valid": 1,
+        "operand_a": 4294967295,
+        "operand_b": 0,
+        "signed_lt": 1,
+        "min_value": 4294967295,
+        "wb_data": 1,
+        "alu_control": 2,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 1,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "add_wrap",
+      "time_ps": 6000,
+      "signals": {
+        "instr": 11863347,
+        "valid": 1,
+        "operand_a": 4294967295,
+        "operand_b": 1,
+        "signed_lt": 1,
+        "min_value": 4294967295,
+        "wb_data": 0,
+        "alu_control": 1,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 1,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "x0_suppressed",
+      "time_ps": 7000,
+      "signals": {
+        "instr": 11862027,
+        "valid": 1,
+        "operand_a": 3,
+        "operand_b": 9,
+        "signed_lt": 1,
+        "min_value": 3,
+        "wb_data": 3,
+        "alu_control": 3,
+        "rd": 0,
+        "reg_write": 1,
+        "wb_enable": 0,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "invalid_slot",
+      "time_ps": 8000,
+      "signals": {
+        "instr": 11863307,
+        "valid": 0,
+        "operand_a": 3,
+        "operand_b": 9,
+        "signed_lt": 1,
+        "min_value": 3,
+        "wb_data": 3,
+        "alu_control": 3,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 0,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "official_min_unsupported",
+      "time_ps": 9000,
+      "signals": {
+        "instr": 11871499,
+        "valid": 1,
+        "operand_a": 5,
+        "operand_b": 5,
+        "signed_lt": 0,
+        "min_value": 5,
+        "wb_data": 0,
+        "alu_control": 0,
+        "rd": 10,
+        "reg_write": 0,
+        "wb_enable": 0,
+        "pc": 4096,
+        "pc_plus4": 4100
+      }
+    },
+    {
+      "case": "pc_wrap",
+      "time_ps": 10000,
+      "signals": {
+        "instr": 11863307,
+        "valid": 1,
+        "operand_a": 9,
+        "operand_b": 3,
+        "signed_lt": 0,
+        "min_value": 3,
+        "wb_data": 3,
+        "alu_control": 3,
+        "rd": 10,
+        "reg_write": 1,
+        "wb_enable": 1,
+        "pc": 4294967292,
+        "pc_plus4": 0
+      }
+    }
+  ],
+  "transitions": {
+    "instr": 6,
+    "valid": 2,
+    "operand_a": 8,
+    "operand_b": 9,
+    "signed_lt": 3,
+    "min_value": 8,
+    "wb_data": 9,
+    "alu_control": 5,
+    "rd": 2,
+    "reg_write": 2,
+    "wb_enable": 2,
+    "pc": 1,
+    "pc_plus4": 1
+  }
+}

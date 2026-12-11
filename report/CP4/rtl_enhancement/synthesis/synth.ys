@@ -1,0 +1,11 @@
+read_verilog -sv "@ROOT@/rtl/cp4_min_execute.sv"
+hierarchy -check -top cp4_min_execute
+proc
+opt
+check -assert
+write_json word-level.json
+synth -top cp4_min_execute
+check -assert
+stat
+write_json generic.json
+
